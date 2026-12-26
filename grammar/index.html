@@ -1500,32 +1500,32 @@ button.obru.pulse{animation:obPulse 1.2s ease-in-out infinite;border-radius:22px
 
 html.iosapp{min-height:calc(100% + env(safe-area-inset-top))}html.iosapp,html.iosapp body{background:#1C6273!important}html.iosapp #app{bottom:auto;left:0;right:0}
 /* ---------- the end of a lesson ---------- */
-#gEnd{position:absolute;inset:0;z-index:14;display:flex;justify-content:center;overflow-y:auto;color:#fff;font-family:Mont,Montserrat,system-ui,sans-serif;text-align:center;background:radial-gradient(120% 55% at 92% 0%,rgba(120,190,215,.30) 0%,rgba(120,190,215,0) 62%),linear-gradient(180deg,#071B2E 0%,#0B2E45 46%,#124A5E 78%,#1C6273 100%);animation:geIn .3s ease-out both;transition:opacity .24s}
-#gEnd.out{opacity:0;pointer-events:none}
-#gEnd p{margin:0}#gEnd button{font-family:inherit;cursor:pointer}
-#gEnd .gein{display:flex;flex-direction:column;width:100%;max-width:430px;min-height:100%;height:max-content;box-sizing:border-box;padding:calc(var(--st,0px) + 28px) 24px calc(var(--sb,0px) + 14px)}
-#gEnd .gek{font-size:17px;line-height:1.3;font-weight:700;color:rgba(255,255,255,.86)}
-#gEnd h2{margin:6px 0 0;font-size:28px;line-height:1.2;font-weight:800;color:#fff;text-wrap:balance}
-#gEnd .gemid{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 0}
-#gEnd .gepg{position:relative;width:min(72vw,280px,36vh);aspect-ratio:1/1.12;border-radius:14px;transform:rotate(-3deg);background:repeating-radial-gradient(circle at 50% 120%,rgba(30,79,138,.07) 0 1px,transparent 1px 9px),linear-gradient(160deg,#FFFDF6,#F3EAD6);box-shadow:0 18px 44px rgba(0,0,0,.38),7px 7px 0 -1px #E4D8BE;animation:gePg .45s cubic-bezier(.2,.8,.3,1) both}
-#gEnd .gepl{position:absolute;left:0;right:0;top:4.2%;font-size:12px;font-weight:800;letter-spacing:.6px;color:#5B5340}
-#gEnd .gest{position:absolute;left:7%;top:13%;width:86%;height:auto;aspect-ratio:1;mix-blend-mode:multiply;animation:geSt .42s cubic-bezier(.3,0,.2,1) .5s both}
-#gEnd .gepn svg{display:block;filter:drop-shadow(0 0 18px rgba(244,195,80,.5))}
-#gEnd .gen{margin-top:2px;font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-1px}
-#gEnd .ged{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:16px;background:rgba(255,255,255,.12);font-size:15px;font-weight:700}
-#gEnd .geb{margin-top:24px}
-#gEnd .gego{display:block;width:100%;min-height:60px;padding:9px 18px;border:0;border-radius:30px;background:linear-gradient(180deg,#FFE08A,#F4C350 55%,#E3A73C);color:#12303B;font-size:19px;font-weight:800;box-shadow:0 0 30px rgba(244,195,80,.4)}
-#gEnd .gego small{display:block;margin-top:1px;font-size:14px;font-weight:700}#gEnd .gego:active{transform:scale(.98)}
-#gEnd .geh,#gEnd .gel{display:block;width:100%;min-height:48px;border:0;background:none;color:#fff;font-size:17px;font-weight:700}#gEnd .gel{font-size:15px;color:#FFD873}
-#gEnd button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+:is(#gEnd,#gPause){position:absolute;inset:0;z-index:14;display:flex;justify-content:center;overflow-y:auto;color:#fff;font-family:Mont,Montserrat,system-ui,sans-serif;text-align:center;background:radial-gradient(120% 55% at 92% 0%,rgba(120,190,215,.30) 0%,rgba(120,190,215,0) 62%),linear-gradient(180deg,#071B2E 0%,#0B2E45 46%,#124A5E 78%,#1C6273 100%);animation:geIn .3s ease-out both;transition:opacity .24s}
+:is(#gEnd,#gPause).out{opacity:0;pointer-events:none}
+:is(#gEnd,#gPause) p{margin:0}:is(#gEnd,#gPause) button{font-family:inherit;cursor:pointer}
+:is(#gEnd,#gPause) .gein{display:flex;flex-direction:column;width:100%;max-width:430px;min-height:100%;height:max-content;box-sizing:border-box;padding:calc(var(--st,0px) + 28px) 24px calc(var(--sb,0px) + 14px)}
+:is(#gEnd,#gPause) .gek{font-size:17px;line-height:1.3;font-weight:700;color:rgba(255,255,255,.86)}
+:is(#gEnd,#gPause) h2{margin:6px 0 0;font-size:28px;line-height:1.2;font-weight:800;color:#fff;text-wrap:balance}
+:is(#gEnd,#gPause) .gemid{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 0}
+:is(#gEnd,#gPause) .gepg{position:relative;width:min(72vw,280px,36vh);aspect-ratio:1/1.12;border-radius:14px;transform:rotate(-3deg);background:repeating-radial-gradient(circle at 50% 120%,rgba(30,79,138,.07) 0 1px,transparent 1px 9px),linear-gradient(160deg,#FFFDF6,#F3EAD6);box-shadow:0 18px 44px rgba(0,0,0,.38),7px 7px 0 -1px #E4D8BE;animation:gePg .45s cubic-bezier(.2,.8,.3,1) both}
+:is(#gEnd,#gPause) .gepl{position:absolute;left:0;right:0;top:4.2%;font-size:12px;font-weight:800;letter-spacing:.6px;color:#5B5340}
+:is(#gEnd,#gPause) .gest{position:absolute;left:7%;top:13%;width:86%;height:auto;aspect-ratio:1;mix-blend-mode:multiply;animation:geSt .42s cubic-bezier(.3,0,.2,1) .5s both}
+:is(#gEnd,#gPause) .gepn svg{display:block;filter:drop-shadow(0 0 18px rgba(244,195,80,.5))}
+:is(#gEnd,#gPause) .gen{margin-top:2px;font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-1px}
+:is(#gEnd,#gPause) .ged{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:16px;background:rgba(255,255,255,.12);font-size:15px;font-weight:700}
+:is(#gEnd,#gPause) .geb{margin-top:24px}
+:is(#gEnd,#gPause) .gego{display:block;width:100%;min-height:60px;padding:9px 18px;border:0;border-radius:30px;background:linear-gradient(180deg,#FFE08A,#F4C350 55%,#E3A73C);color:#12303B;font-size:19px;font-weight:800;box-shadow:0 0 30px rgba(244,195,80,.4)}
+:is(#gEnd,#gPause) .gego small{display:block;margin-top:1px;font-size:14px;font-weight:700}:is(#gEnd,#gPause) .gego:active{transform:scale(.98)}
+:is(#gEnd,#gPause) .geh,:is(#gEnd,#gPause) .gel{display:block;width:100%;min-height:48px;border:0;background:none;color:#fff;font-size:17px;font-weight:700}:is(#gEnd,#gPause) .gel{font-size:15px;color:#FFD873}
+:is(#gEnd,#gPause) button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes geIn{from{opacity:0}}@keyframes gePg{from{opacity:0;transform:translateY(26px) rotate(1deg)}}
 @keyframes geSt{0%{opacity:0;transform:scale(1.9)}60%{opacity:1;transform:scale(.95)}100%{opacity:1;transform:none}}
-@media (max-height:700px){#gEnd .gein{padding-top:calc(var(--st,0px) + 18px)}#gEnd h2{font-size:25px}#gEnd .gemid{padding:12px 0}#gEnd .gen{font-size:38px}#gEnd .geb{margin-top:14px}}
-@media (prefers-reduced-motion:reduce){#gEnd,#gEnd .gepg,#gEnd .gest{animation:none}}
-@media (min-width:700px){#gEnd{position:fixed}}
-@media (max-height:700px){#gEnd .gepg{width:min(60vw,32vh)}#gEnd .gel{min-height:44px}}
-#gEnd .gepg{border:0;padding:0;color:inherit}#gEnd .gest.gold{mix-blend-mode:normal;filter:drop-shadow(0 3px 5px rgba(120,80,0,.35))}
-#gEnd .gegold{margin-top:8px;font-size:16px;font-weight:700;color:#FFD873}
+@media (max-height:700px){:is(#gEnd,#gPause) .gein{padding-top:calc(var(--st,0px) + 18px)}:is(#gEnd,#gPause) h2{font-size:25px}:is(#gEnd,#gPause) .gemid{padding:12px 0}:is(#gEnd,#gPause) .gen{font-size:38px}:is(#gEnd,#gPause) .geb{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){:is(#gEnd,#gPause),:is(#gEnd,#gPause) .gepg,:is(#gEnd,#gPause) .gest{animation:none}}
+@media (min-width:700px){:is(#gEnd,#gPause){position:fixed}}
+@media (max-height:700px){:is(#gEnd,#gPause) .gepg{width:min(58vw,30vh)}:is(#gEnd,#gPause) .gel{min-height:44px}}
+:is(#gEnd,#gPause) .gepg{border:0;padding:0;color:inherit}:is(#gEnd,#gPause) .gest.gold{mix-blend-mode:normal;filter:drop-shadow(0 3px 5px rgba(120,80,0,.35))}
+:is(#gEnd,#gPause) .gegold{margin-top:8px;font-size:16px;font-weight:700;color:#FFD873}
 /* ---------- the language passport ---------- */
 #gPass{position:absolute;inset:0;z-index:15;display:flex;justify-content:center;color:#fff;font-family:Mont,Montserrat,system-ui,sans-serif;background:radial-gradient(120% 55% at 92% 0%,rgba(120,190,215,.30) 0%,rgba(120,190,215,0) 62%),linear-gradient(180deg,#071B2E 0%,#0B2E45 46%,#124A5E 78%,#1C6273 100%);animation:geIn .25s ease-out both;transition:opacity .22s}
 #gPass.out{opacity:0;pointer-events:none}#gPass p,#gPass h2,#gPass h3{margin:0}#gPass button{font-family:inherit;color:inherit;cursor:pointer}
@@ -1553,6 +1553,38 @@ html.iosapp{min-height:calc(100% + env(safe-area-inset-top))}html.iosapp,html.io
 @media (prefers-reduced-motion:reduce){#gPass,#gPass .gpp{animation:none!important}}
 .gplst ul{list-style:none;margin:6px 0 14px;padding:0}.gplst li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(30,58,70,.12);font-size:15px;line-height:1.35}
 .gplst .e{font-weight:700}.gplst .spk{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:rgba(31,111,135,.12);color:#17596D;display:flex;align-items:center;justify-content:center;padding:0}.gplst .spk svg{width:20px;height:20px}
+
+/* ---------- pause, settings, the lesson screen, sheets: one night sky, one paper, one gold ---------- */
+.gscr .gpm{margin-top:16px}.gscr .gpm>p{margin-bottom:8px!important;font-size:15px;font-weight:700;color:rgba(255,255,255,.86)}
+.gscr .gpn{padding:2px 0 8px;font-size:14px;font-weight:600;color:rgba(255,255,255,.78)}
+.gsg{display:flex;gap:4px;padding:4px;border-radius:24px;background:rgba(255,255,255,.12)}.gsg button{flex:1;height:44px;border:0;border-radius:20px;background:none;color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}.gsg .on{background:#FFFDF6;color:#12303B;font-weight:800}
+#gPause .gepn svg{max-width:44vw;height:auto}
+#gSet{position:absolute;inset:0;z-index:12;display:flex;justify-content:center;color:#fff;font-family:Mont,Montserrat,system-ui,sans-serif;background:radial-gradient(120% 55% at 92% 0%,rgba(120,190,215,.30) 0%,rgba(120,190,215,0) 62%),linear-gradient(180deg,#071B2E 0%,#0B2E45 46%,#124A5E 78%,#1C6273 100%);animation:geIn .25s ease-out both;transition:opacity .22s}
+#gSet.out{opacity:0;pointer-events:none}#gSet .gsi{display:flex;flex-direction:column;width:100%;max-width:470px;min-height:0;box-sizing:border-box;padding:calc(var(--st,0px) + 14px) 20px 0}
+#gSet .gsh{display:flex;align-items:center;justify-content:space-between}#gSet h2{margin:0;font-size:26px;font-weight:800;color:#fff}#gSet h3{margin:24px 0 10px;font-size:18px;font-weight:800;color:#FFD873}
+#gSet .gsx{width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}#gSet .gsx svg{width:20px;height:20px}
+#gSet .gsb{flex:1;min-height:0;overflow-y:auto;padding-bottom:calc(var(--sb,0px) + 24px);display:flex;flex-direction:column}
+#gSet .gsc{border-radius:20px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);overflow:hidden;flex:none}
+#gSet .gsr{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;box-sizing:border-box;min-height:72px;padding:13px 16px;border:0;background:none;color:#fff;font-family:inherit;text-align:left}#gSet button.gsr{cursor:pointer}#gSet .gsr+.gsr{border-top:1px solid rgba(255,255,255,.15)}
+#gSet .gsr.col{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:16px}#gSet .gsr b{display:block;font-size:17px;font-weight:700}#gSet .gsr small{display:block;margin-top:3px;font-size:14px;line-height:1.35;font-weight:600;color:rgba(255,255,255,.76)}#gSet .gsr>svg{flex:none;opacity:.7}
+#gSet .gsw{flex:none;position:relative;width:54px;height:32px;border-radius:16px;background:rgba(255,255,255,.22);transition:background .2s}#gSet .gsw:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#fff;transition:transform .2s}#gSet .gsw.on{background:#F4C350}#gSet .gsw.on:after{transform:translateX(22px)}
+#gSet .gsz{align-self:center;margin-top:28px;min-height:48px;padding:0 20px;border:0;background:none;color:#FFB4A3;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.gscr button:focus-visible{outline:3px solid #FFD873;outline-offset:-3px}
+@media (min-width:700px){#gSet,#gPause{position:fixed!important}}
+@media (max-height:700px){#gPause .gepn svg{max-width:30vw}#gPause .gpm{margin-top:10px}}
+html.gram #hLab{font-size:14px;letter-spacing:0;text-transform:none;font-weight:700}html.gram #hCnt{font-size:14px;letter-spacing:0}html.gram .hrow .psegs i.q1,html.gram .hrow .psegs i.q2,html.gram .hrow .psegs i.q3{background:#F4C350;box-shadow:none}
+html.gram #bX{border:1px solid rgba(255,255,255,.28);width:44px;height:44px;border-radius:22px}
+html.gram #kb{height:56px;border:0;border-radius:28px;padding:0 22px;font-size:18px;font-weight:600;color:#12303B;background:linear-gradient(160deg,#FFFDF6,#F5EDDB);box-shadow:0 6px 18px rgba(6,26,40,.25)}html.gram #kb::placeholder{color:#6B6149;opacity:1}html.gram #kb:focus{box-shadow:0 0 0 3px rgba(244,195,80,.85),0 6px 18px rgba(6,26,40,.25)}
+html.gram .mbar{border:1px solid rgba(255,255,255,.24);background:rgba(9,36,54,.55)}html.gram .mst{font-size:16px;font-weight:700}html.gram #heard{font-size:15px;line-height:20px}html.gram #micBox{padding-left:4px}html.gram #micBox>.mst:only-child{padding-left:12px}
+html.gram #bDk{height:48px;padding:0 20px;border-radius:24px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;font-size:16px;font-weight:700}
+html.gram .sheetIn{color:#fff;background:linear-gradient(180deg,#0F3450 0%,#0B2A42 100%);border-top:1px solid rgba(255,255,255,.2);max-width:520px;margin:0 auto;font-family:Mont,Montserrat,system-ui,sans-serif}
+html.gram .sh h2{font-size:23px;font-weight:800;color:#fff}html.gram .sh .icon{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);color:#fff}
+html.gram .sheetIn .lcan{font-size:15px;font-weight:600;color:rgba(255,255,255,.82)}
+html.gram .sheetIn .btn{height:56px;border-radius:28px;background:linear-gradient(180deg,#FFE08A,#F4C350 55%,#E3A73C);color:#12303B;font-weight:800;font-size:18px}html.gram .sheetIn .btn.sec{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+html.gram .sheetIn .stReset{min-height:48px;margin:6px auto 0;font-size:16px;font-weight:700;color:#fff}html.gram .sheetIn .row2{border-color:rgba(255,255,255,.14);color:#fff}html.gram .sheetIn .row2 small{color:rgba(255,255,255,.76)}
+html.gram .pvidx li button{color:#fff;font-size:16px;font-weight:600;border-color:rgba(255,255,255,.14)}html.gram .pvidx .ct{opacity:1;color:#FFD873}
+html.gram .gplst li{border-color:rgba(255,255,255,.14)}html.gram .gplst .spk{background:rgba(255,255,255,.14);color:#fff}
+html.gram .sheetIn .dgl li,html.gram .sheetIn .dgl span,html.gram .sheetIn .dgl i{color:rgba(255,255,255,.8)}html.gram .sheetIn .dgl li{border-color:rgba(255,255,255,.14)}html.gram .sheetIn .dgl b{color:#fff}
 </style>
 </head><body>
 <div id="probe"></div>
@@ -2459,7 +2491,7 @@ function courseSheet(open){
 }
 
 /* ---------- settings, words ---------- */
-function settingsSheet(){
+function settingsSheet(){if(gramEd())return gramSettings();
   const t=today();
   openSheet(sheetHead('Настройки')+
     `<div class="row2"><span><b>Звук</b><small>Диктор и ноты</small></span><button class="sw ${S.sound?'on':''}" id="stSound" role="switch" aria-checked="${S.sound}" aria-label="Звук"></button></div>`+
@@ -2482,8 +2514,8 @@ function diagText(){const L=(S.diag||[]).slice().reverse();const dev=[navigator.
   return dev+'\n'+L.map(x=>{const d=new Date(x.d);return`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} [${x.r}] ${x.w} ← ${x.h.length?x.h.join(' | '):'(тишина)'}${x.ms!=null?' · '+(x.ms/1000).toFixed(1)+'с':''}`}).join('\n')}
 function diagSheet(){const L=(S.diag||[]).slice().reverse().slice(0,60);
   const rows=L.map(x=>`<li class="dg ${x.r==='✓'?'ok':x.r==='≈'?'ap':'no'}"><b>${esc(x.w)}</b><span>${x.h.length?esc(x.h.join(' · ')):'<i>ничего не услышано</i>'}</span><em>${esc(x.r)}</em></li>`).join('');
-  openSheet(sheetHead('Журнал распознавания')+`<p class="lcan">Последние ответы: что нужно было сказать и что услышал телефон. Если распознавание подводит, скопируй журнал и пришли — по нему видно, что чинить.</p>`+
-    (rows?`<ul class="dgl">${rows}</ul>`:'<p class="lcan">Пока пусто — журнал заполнится в полёте.</p>')+`<button class="btn" id="dgCopy" style="width:100%;margin-top:12px">Скопировать журнал</button>`,el=>{
+  openSheet(sheetHead(gramEd()?'Что услышал телефон':'Журнал распознавания')+`<p class="lcan">${gramEd()?'Сверху — что нужно было сказать, снизу — что услышал телефон.':'Последние ответы: что нужно было сказать и что услышал телефон. Если распознавание подводит, скопируй журнал и пришли — по нему видно, что чинить.'}</p>`+
+    (rows?`<ul class="dgl">${rows}</ul>`:'<p class="lcan">Пока пусто — ответы появятся после урока.</p>')+`<button class="btn" id="dgCopy" style="width:100%;margin-top:12px">Скопировать журнал</button>`,el=>{
     $('#dgCopy').onclick=()=>{const t=diagText();const ok=()=>toast('Журнал скопирован',2000);try{navigator.clipboard.writeText(t).then(ok,()=>{fallbackCopy(t);ok()})}catch(e){fallbackCopy(t);ok()}}})}
 function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
 /* a short tour of the home screen after the first flight: where the postcards are kept, the streak, the course */
@@ -3225,6 +3257,68 @@ function gpLesson(li){const c=CRS.gr,ti=GP.ti,pi=GP.pi,L=c.tiers[ti].lessons[li]
     bindLetter(el);$('#gpRe').onclick=()=>{closeSheet();const keep=flightLeft();GP.after=null;if(GP.el){GP.el.remove();GP.el=null}const e=$('#gEnd');if(e)e.remove();G.choosing=false;
       startFlight('lesson',{cid:c.id,ti,li});if(G.F){G.F.rep=1;G.F.keep=keep&&!keep.rep?keep:keep&&keep.keep||null;save()}}})}
 
+/* ===== grammar edition: one style for the lesson card, the pause and the settings; practice time that stops in silence ===== */
+if(gramEd())document.documentElement.classList.add('gram');
+/* ---------- the lesson card: a page of the same paper as the passport ---------- */
+function gcLabel(t){const m=String(t||'').match(/^(.*?)\s*([●○]+)?$/),L=m[1].trim(),q=S.mode==='quiet',say=q?'Напиши по-английски':'Скажи по-английски';
+  const map={'ПОВТОРИ':'Повтори за диктором','НАПИШИ':'Послушай и напиши','НАПИШИ ЦЕЛИКОМ':'Напиши всё по-английски','СКАЖИ ЦЕЛИКОМ':'Скажи всё по-английски','ВСПОМНИ':say,'ЕЩЁ РАЗ · ВСПОМНИ':'Ещё раз: '+say.toLowerCase(),'ВЕРНО':'Верно','ПОСЛУШАЙ И ПОВТОРИ':q?'Послушай и запомни':'Послушай и повтори'};
+  return{t:map[L]||L.charAt(0)+L.slice(1).toLowerCase(),n:(m[2]||'').length,on:((m[2]||'').match(/●/g)||[]).length,ok:L==='ВЕРНО'}}
+function gcCard(spec){const cw=Math.min(W-32,440),pad=20,maxW=cw-pad*2,m=document.createElement('canvas').getContext('2d'),font=(w,s)=>`${w} ${s}px Mont, -apple-system, system-ui, sans-serif`,lab=gcLabel(spec.label);
+  let fs=27,lines;for(;;){m.font=font(spec.hlTokens?650:800,fs);lines=spec.hlTokens?layoutTokens(m,spec.hlTokens,maxW,fs):wrapText(m,spec.main,maxW);if(lines.length<=2||(lines.length<=3&&fs<=22)||fs<=17)break;fs--}
+  const blanks=spec.sub&&/^[·\s]+$/.test(spec.sub)?spec.sub.trim().split(/\s+/).map(x=>x.length):null;
+  m.font=font(600,17);const subL=spec.sub&&!blanks?wrapText(m,spec.sub,maxW):[];m.font=font(600,14);const noteL=spec.note?wrapText(m,spec.note,maxW):[];
+  /* one short line per word of the answer, wrapped like text */
+  const bl=[];if(blanks){let cur=[],w=0;blanks.forEach(n=>{const q=n*8+4;if(cur.length&&w+8+q>maxW*.9){bl.push([cur,w]);cur=[];w=0}w+=(cur.length?8:0)+q;cur.push(q)});if(cur.length)bl.push([cur,w])}
+  const lh=fs*1.3,top=lab.t?30:0,h=pad+top+lines.length*lh+(subL.length?9+subL.length*23:0)+(bl.length?14+bl.length*13:0)+(noteL.length?8+noteL.length*19:0)+pad-(bl.length?4:1);
+  const sh=22,c=document.createElement('canvas');c.width=Math.round((cw+sh*2)*DPR);c.height=Math.round((h+sh*2+6)*DPR);const g=c.getContext('2d');g.scale(DPR,DPR);
+  g.save();g.shadowColor='rgba(6,26,40,.34)';g.shadowBlur=22;g.shadowOffsetY=8;rrect(g,sh,sh,cw,h,22);const gr=g.createLinearGradient(sh,sh,sh+cw*.6,sh+h);gr.addColorStop(0,'#FFFDF6');gr.addColorStop(1,'#F5EDDB');g.fillStyle=gr;g.fill();g.restore();
+  g.save();rrect(g,sh,sh,cw,h,22);g.clip();g.strokeStyle='rgba(30,79,138,.05)';g.lineWidth=1;for(let r=40;r<cw+h;r+=9){g.beginPath();g.arc(sh+cw/2,sh+h*1.5,r,0,7);g.stroke()}g.restore();
+  let y=sh+pad;const cx=sh+cw/2;g.textBaseline='top';
+  if(lab.t){g.font=font(700,14);g.fillStyle=lab.ok?'#1E6B45':'#6B5320';g.textAlign='left';g.fillText(lab.t,sh+pad,y);
+    for(let i=0;i<lab.n;i++){const x=sh+cw-pad-(lab.n-1-i)*13-4;g.beginPath();g.arc(x,y+8,4,0,7);if(i<lab.on){g.fillStyle=lab.ok?'#2E8B5E':'#E0A526';g.fill()}else{g.strokeStyle='#B9A987';g.lineWidth=1.4;g.stroke()}}y+=top}
+  const hl=[];
+  if(spec.hlTokens){for(const ln of lines){const w=ln.reduce((a,t)=>a+t.gap+t.w,0);drawTokens(g,[ln],cx-w/2,y,fs,lh,font,hl,spec.dimRest);y+=lh}}
+  else{g.textAlign='center';g.font=font(800,fs);g.fillStyle='#12303B';lines.forEach(l=>{g.fillText(l,cx,y);y+=lh})}
+  g.textAlign='center';if(subL.length){y+=9;g.font=font(600,17);g.fillStyle='#4A5F67';subL.forEach(l=>{g.fillText(l,cx,y);y+=23})}
+  if(bl.length){y+=14;g.fillStyle='#C2B08A';bl.forEach(([a,w])=>{let x=cx-w/2;a.forEach(q=>{rrect(g,x,y,q,4,2);g.fill();x+=q+8});y+=13})}
+  if(noteL.length){y+=8;g.font=font(600,14);g.fillStyle='#5B5340';noteL.forEach(l=>{g.fillText(l,cx,y);y+=19})}
+  return{cv:c,w:cw+sh*2,h:h+sh*2+6,cw,ch:h,hl}}
+/* ---------- practice time: runs while the learner speaks, types or listens; after 10 s of silence it stops, after 45 s the lesson pauses ---------- */
+const GC_IDLE=10,GC_PAUSE=45;
+function gcAct(){G.idle=0}
+function gcClock(){const F=G.F,now=performance.now(),dt=Math.min(1,Math.max(0,(now-(G.clk||now))/1000));G.clk=now;if(!F||G.paused||G.choosing||F.landed||document.hidden)return;
+  if(G.idle==null)G.idle=0;if(!ttsBusy)G.idle+=dt;
+  if(G.idle<GC_IDLE){const st=stInit(F);st.act=(st.act||0)+dt*1000}else if(G.idle>=GC_PAUSE){G.idle=0;pauseFlight()}}
+document.addEventListener('keydown',gcAct,true);document.addEventListener('pointerdown',gcAct,true);document.addEventListener('input',gcAct,true);
+/* ---------- the answer mode: aloud or in writing ---------- */
+function gcMode(){return`<div class="gsg" role="group" aria-label="Как отвечать"><button data-m="voice" class="${S.mode==='voice'?'on':''}" aria-pressed="${S.mode==='voice'}">Вслух</button><button data-m="quiet" class="${S.mode==='quiet'?'on':''}" aria-pressed="${S.mode==='quiet'}">Письменно</button></div>`}
+function gcSetMode(m){S.mode=m;if(m==='voice'){Engine.failed={};Engine.tapOnly=false}save()}
+function gcScreen(id,label){let el=$('#'+id);if(el)el.remove();el=document.createElement('div');el.id=id;el.className='gscr';el.setAttribute('role','dialog');el.setAttribute('aria-label',label);$('#app').appendChild(el);return el}
+/* ---------- the pause: one window for the cross, a call, a hidden tab and a long silence ---------- */
+function gramPause(){const F=G.F,c=CRS[F.cid],T=c.tiers[F.ti],P=F.kind==='lesson'?patAt(c,F.ti,F.li):null;if(document.querySelector('#gPause'))return;
+  G.paused=true;Engine.stop();hush();kbEl.blur();creditTime(F);save();const el=gcScreen('gPause','Пауза'),ms=geMs(F);
+  el.innerHTML=`<div class="gein"><p class="gek">${esc(P?P.name:'Уровень '+T.lv)}</p><h2>${P?T.lessons[F.li].chk?'Проверка темы на паузе':`Урок ${F.li-P.a+1} на паузе`:F.kind==='final'?'Итоговый полёт на паузе':'Пауза'}</h2>
+    <div class="gemid"><div class="gepn">${ghPl('#F4C350',170)}</div></div>
+    <div class="gem"><p class="gek">Практика ${F.kind==='final'?'в итоговом полёте':'в этом уроке'}</p><p class="gen">${geDur(ms)}</p></div>
+    <div class="gpm"><p>Как отвечать</p>${gcMode()}</div>
+    <div class="geb"><button class="gego" id="pRes">Продолжить</button><button class="geh" id="pHome">Домой</button><p class="gpn">Урок продолжится с этого же места</p></div></div>`;
+  const m0=S.mode,go=()=>{el.remove();G.idle=0;G.clk=0;{const g=G.card;if(g&&S.mode!==m0&&!g.done&&!g.revealed)g.spr=makeCard(g.lad?ladderSpec(g,g.phase!=='try'):cardSpec(g.c))}kbEl.hidden=S.mode!=='quiet';resumeFlight();micUI();if(S.mode==='quiet'){kbEl.value='';try{kbEl.focus({preventScroll:true})}catch(e){}}};
+  $('#pRes').onclick=go;$('#pHome').onclick=()=>{el.remove();G.paused=false;goHome()};
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{gcSetMode(b.dataset.m);el.querySelectorAll('[data-m]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})})}
+/* ---------- settings ---------- */
+function gramSettings(){const el=gcScreen('gSet','Настройки'),close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),240);if(G.view==='vHome')renderHome()};
+  const arr='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  const row=(id,b,s,x)=>`<button class="gsr" id="${id}"${x||''}><span><b>${b}</b><small>${s}</small></span>${arr}</button>`;
+  const draw=()=>{const den=!SR||Engine.failed.denied;
+    el.innerHTML=`<div class="gsi"><div class="gsh"><h2>Настройки</h2><button class="gsx" id="gsX" aria-label="Закрыть">${ICON.x}</button></div>
+      <div class="gsb"><h3>Уроки</h3><div class="gsc"><div class="gsr col"><span><b>Как отвечать</b><small>${S.mode==='quiet'?'Ответы нужно печатать, микрофон выключен':'Ответы нужно говорить в микрофон'}</small></span>${gcMode()}</div>
+        <button class="gsr" id="gsS" role="switch" aria-checked="${!!S.sound}"><span><b>Звук</b><small>Голос диктора и сигналы</small></span><i class="gsw${S.sound?' on':''}"></i></button></div>
+      <h3>Если что-то не работает</h3><div class="gsc">${den?(SR?row('gsMic','Включить микрофон','Сейчас к нему нет доступа'):`<div class="gsr"><span><b>Микрофон</b><small>На этом устройстве речь не распознаётся, ответы можно печатать</small></span></div>`):''}${row('gsD','Что услышал телефон','Посмотри, если ответ не засчитывается')}${IOS&&!STANDALONE?row('gsH','Поставить на экран «Домой»','Приложение откроется на весь экран'):''}</div>
+      <button class="gsz" id="gsR">Сбросить прогресс</button></div></div>`;
+    $('#gsX').onclick=close;$('#gsS').onclick=()=>{S.sound=!S.sound;save();draw()};$('#gsD').onclick=diagSheet;$('#gsR').onclick=resetSheet;
+    const m=$('#gsMic');if(m)m.onclick=()=>{gcSetMode('voice');Engine.halt();Engine.on=false;draw();toast('Микрофон включится в уроке',2200)};const h=$('#gsH');if(h)h.onclick=homeScreenHelp;
+    el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{gcSetMode(b.dataset.m);draw()})};draw()}
+
 /* ===== passport & stamps: a stamp for each lesson (course) or topic (word lists); the course ends with a visa ===== */
 function topicsOf(sid){const s=SITS[sid];if(!s)return[];if(s.topics)return s.topics;
   if(!s._tp){const n=s.parts?s.parts.length:Math.ceil((s.n||0)/25),o=[];for(let a=0;a<n;a+=4){const b=Math.min(n,a+4);o.push({n:`Слова ${a*25+1}–${Math.min(s.n||b*25,b*25)}`,a,b})}if(s.parts)s._tp=o;return o}return s._tp}
@@ -3550,7 +3644,7 @@ const INK='#13303A',INK2='#4A6670',ACC='#1F6F87';
 function wrapText(g,text,maxW){const ws=String(text).split(/\s+/);const lines=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
 function setLS(g,v){try{g.letterSpacing=v}catch(e){}}
 /* spec: {label, main, sub, note, mainEn(bool), hlTokens:[{t,hl}] , tint} */
-function makeCard(spec){
+function makeCard(spec){if(gramEd()&&!spec.para)return gcCard(spec);
   const cw=Math.min(W-28,440),pad=18,maxW=cw-pad*2;
   const m=document.createElement('canvas').getContext('2d');
   let fs=spec.big?24:22,lines;
@@ -3836,7 +3930,7 @@ function coach(kind){return;S.coach=S.coach||{};const key=kind==='know'?'rep':ki
 function hideCoach(){const el=$('#coach');if(!el||el.hidden)return;el.classList.add('out');setTimeout(()=>{el.hidden=true},250)}
 
 /* ---------- practice time: only time spent answering counts (each answer adds the time since the previous one, at most 25 s) ---------- */
-function tickAct(){const F=G.F;if(!F)return;const st=stInit(F),now=Date.now();if(G.lastAct&&!G.choosing&&!G.paused)st.act=(st.act||0)+Math.min(25000,now-G.lastAct);G.lastAct=now}
+function tickAct(){if(gramEd()&&G.F&&G.F.cid&&G.F.kind!=='trial'){G.lastAct=Date.now();return}const F=G.F;if(!F)return;const st=stInit(F),now=Date.now();if(G.lastAct&&!G.choosing&&!G.paused)st.act=(st.act||0)+Math.min(25000,now-G.lastAct);G.lastAct=now}
 function practiceKey(F){return F.cid?tkey(CRS[F.cid],F.ti):(F.sid||curSid())}
 function creditTime(F){const st=stInit(F),add=Math.max(0,(st.act||0)-(st.cred||0));if(!add)return;st.cred=st.act;
   const t=today();S.dms=S.dms||{};S.dms[t]=(S.dms[t]||0)+add;S.pt=S.pt||{};const k=practiceKey(F);S.pt[k]=(S.pt[k]||0)+add;save()}
@@ -3855,7 +3949,7 @@ const LIKE=[[120,'почистить зубы'],[200,'заварить чай'],
 function likeTxt(ms){const s=ms/1000;let o='';for(const[t,x]of LIKE)if(s>=t*.85)o=x;return o}
 
 /* ---------- starting ---------- */
-function flightLeft(){const F=S.flight;return F&&F.day===today()&&F.i<F.cards.length?F:null}
+function flightLeft(){const F=S.flight;return F&&(gramEd()||F.day===today())&&F.i<F.cards.length?F:null}
 function startFlight(kind,opt){
   ac();unlockTTS();closeSheet();opt=opt||{};
   let F=null;
@@ -4128,7 +4222,7 @@ function ladderTick(g,dt,y0,y1){
   const now=performance.now(),talking=Date.now()-Math.max(Engine.voiceAt||0,Engine.resAt||0)<2200||now-(g.heardAt||0)<2200;if(talking)return;
   const quiet=now-Math.max(g.phaseAt,g.heardAt||0);
   if(g.phase==='read'){if(quiet>9000*paceK()&&!g.nudged){g.nudged=true;setHeard('Прочитай это предложение вслух — или нажми «Дальше»','near')}return}
-  if(g.phase==='listen'&&quiet>8000&&!g.nudged){g.nudged=true;setHeard('Не слышу — повтори вслух. Нажми на карточку, чтобы послушать ещё раз','near')}
+  if(g.phase==='listen'&&quiet>8000&&!g.nudged){g.nudged=true;setHeard(gramEd()?S.mode==='quiet'?'Напиши эту фразу':'Не слышу. Повтори вслух':'Не слышу — повтори вслух. Нажми на карточку, чтобы послушать ещё раз','near')}
   else if(g.phase==='listen'&&quiet>16000)ladderAdvance(g,false,true);
   else if(g.phase==='try'&&quiet>5000*paceK()&&!g.hinted){g.hinted=true;gpSpoil();if(g.c&&!(g.steps[g.si]&&g.steps[g.si].mix))oweMark(g.c.k);const w=g.tg.say.split(' ');setHeard('Подскажу начало: '+w.slice(0,w.length>4?2:1).join(' ')+' …','near')}
   else if(g.phase==='try'&&quiet>10000*paceK()){setHeard('Послушай и повтори');ladderReveal(g)}
@@ -4150,7 +4244,7 @@ function ladderAdvance(g,recalled,soft,narr){if(g.busy)return;g.busy=true;Engine
     SFX.whoosh();if(!g.txt){setPh(g.c.k,1);stInit(F).newp++}climb(g.txt?160:60,false);F.i++;S.flight=F;save();G.card=null;G.hitAt=performance.now();G.wait=performance.now()+450},350);
 }
 /* called every frame by the scene */
-function flightTick(dt){
+function flightTick(dt){if(gramEd()&&G.F&&G.F.cid&&G.F.kind!=='trial')gcClock();
   const F=G.F;if(!F||G.paused||F.landed)return;
   let g=G.card;
   if(!g){if(performance.now()>=G.wait&&!ttsBusy&&(Date.now()-(Engine.lastEvt||0)>750||performance.now()-(G.hitAt||0)>2600))nextCard();return}
@@ -4181,7 +4275,7 @@ function onHeard(cands,final){
   const g=G.card;if(G.view!=='vFlight'||!g||G.paused||g.leaving)return;
   if(g.revealed){if(txt&&judge(cands,g,true).ok&&!g.echoed){g.echoed=true;setHeard('Да, так ✓','ok');SFX.soft();clearTimeout(g.advT);g.advT=setTimeout(advance,700)}return}
   if(g.done||(g.lad&&(g.busy||g.phase==='model')))return;
-  if(!txt)return;
+  if(!txt)return;gcAct();
   if(!g.firstAt)g.firstAt=performance.now();
   if(Engine.kind!=='kb'){setHeard('Слышу: '+txt);g.heardAt=performance.now();g.hh=[...new Set(cands.filter(x=>x.length).map(x=>x.join(' ')))].slice(0,3)}
   const r=judge(cands,g,final||Engine.kind==='kb');
@@ -4273,7 +4367,7 @@ function miss(why){
   reveal();
 }
 function goHome(){const F=G.F;if(F){creditTime(F);if(stInit(F).said>0)S.week[today()]=1}G.card=null;G.choosing=false;$('#stampFx').hidden=true;$('#vFlight').classList.remove('choosing');sceneStop();Engine.stop();kbEl.hidden=true;kbEl.blur();hush();if(F&&F.i<F.cards.length)S.flight=F;save();G.F=null;renderHome()}
-function pauseFlight(){if(G.view!=='vFlight'||G.paused)return;G.paused=true;Engine.stop();hush();
+function pauseFlight(){if(G.view!=='vFlight'||G.paused)return;if(gramEd()&&G.F&&G.F.cid&&G.F.kind!=='trial'){if(!G.choosing&&!G.F.landed)gramPause();return}G.paused=true;Engine.stop();hush();
   openSheet(sheetHead('Пауза')+`<button class="btn" id="pRes">Продолжить</button>
     <div class="row2"><span><b>Ответы</b><small>Тихо — печатать, без звука</small></span><div class="seg"><button data-m="voice" class="${S.mode==='voice'?'on':''}">Вслух</button><button data-m="quiet" class="${S.mode==='quiet'?'on':''}">Тихо</button></div></div>
     <button class="btn sec" id="pHome">Выйти — прогресс сохранится</button>`,el=>{
@@ -4282,7 +4376,7 @@ function pauseFlight(){if(G.view!=='vFlight'||G.paused)return;G.paused=true;Engi
     el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;if(S.mode==='voice'){Engine.failed={};Engine.tapOnly=false}save();closeSheet();resumeFlight();kbEl.hidden=S.mode!=='quiet';if(S.mode==='quiet'){kbEl.value='';try{kbEl.focus({preventScroll:true})}catch(e){}}});
   })}
 function resumeFlight(){if(!G.paused)return;G.paused=false;G.lastAct=Date.now();if(G.view!=='vFlight')return;if(!(G.F&&G.F.landed)&&!G.choosing)Engine.start();const g=G.card;if(g&&g.lad&&g.phase==='model')sayModel(g)}
-$('#bX').onclick=stopSession;
+$('#bX').onclick=()=>gramEd()&&G.F&&G.F.cid&&G.F.kind!=='trial'?pauseFlight():stopSession();
 $('#bDk').onclick=()=>{const g=G.card;if(!g)return;if(g.lad){if(g.phase==='read'){setHeard('');ladderAdvance(g,false,false,true);return}if(g.phase==='try'){setHeard('');ladderReveal(g)}return}if(g.revealed)advance();else if(!g.done&&g.c.t==='c-new')knowIt();else if(!g.done&&!REPEAT.has(g.c.t))miss('dk')};
 CV.addEventListener('click',()=>{const g=G.card;if(!g)return;if(g.lad){if(g.phase==='listen')sayModel(g);return}if(g.revealed)speak(g.tg.say,null,true);else if(REPEAT.has(g.c.t)&&!g.done)speak(g.tg.say,null,true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseFlight()});
@@ -4293,7 +4387,7 @@ function micUI(){
   if(k==='tap'){const on=Engine.listening;box.innerHTML=`<button class="mc tap ${on?'on':''}" id="bMic" aria-label="${on?'Слушаю':'Нажми и скажи'}">${ICON.mic}</button>${eq(on)}<span class="mst">${on?'Слушаю':'Нажми и скажи'}</span>`;$('#bMic').onclick=()=>{ac();Engine.tapListen()}}
   else if(k==='loop'){const on=!Engine.paused&&Engine.listening;
     box.innerHTML=Engine.paused?`<span class="mc idle" aria-label="Говорит диктор">${ICON.spk}</span>${eq(false)}<span class="mst">Слушай</span>`:`<span class="mc ${on?'on':'idle'}" aria-label="${on?'Микрофон слушает':'Микрофон'}">${ICON.mic}</span>${eq(on)}<span class="mst">${on?'Говори':'Слушай'}</span>`}
-  else box.innerHTML=S.mode==='quiet'?`<span class="mst">Тихо — пиши ответ</span>`:'';
+  else box.innerHTML=S.mode==='quiet'?`<span class="mst">${gramEd()?'Пиши ответ':'Тихо — пиши ответ'}</span>`:'';
 }
 
 function enOf(k){return PH.has(k)?PH.get(k).en:(BYK.get(k)||{}).en||k}
