@@ -1524,6 +1524,35 @@ html.iosapp{min-height:calc(100% + env(safe-area-inset-top))}html.iosapp,html.io
 @media (prefers-reduced-motion:reduce){#gEnd,#gEnd .gepg,#gEnd .gest{animation:none}}
 @media (min-width:700px){#gEnd{position:fixed}}
 @media (max-height:700px){#gEnd .gepg{width:min(60vw,32vh)}#gEnd .gel{min-height:44px}}
+#gEnd .gepg{border:0;padding:0;color:inherit}#gEnd .gest.gold{mix-blend-mode:normal;filter:drop-shadow(0 3px 5px rgba(120,80,0,.35))}
+#gEnd .gegold{margin-top:8px;font-size:16px;font-weight:700;color:#FFD873}
+/* ---------- the language passport ---------- */
+#gPass{position:absolute;inset:0;z-index:15;display:flex;justify-content:center;color:#fff;font-family:Mont,Montserrat,system-ui,sans-serif;background:radial-gradient(120% 55% at 92% 0%,rgba(120,190,215,.30) 0%,rgba(120,190,215,0) 62%),linear-gradient(180deg,#071B2E 0%,#0B2E45 46%,#124A5E 78%,#1C6273 100%);animation:geIn .25s ease-out both;transition:opacity .22s}
+#gPass.out{opacity:0;pointer-events:none}#gPass p,#gPass h2,#gPass h3{margin:0}#gPass button{font-family:inherit;color:inherit;cursor:pointer}
+#gPass .gpin{display:flex;flex-direction:column;width:100%;max-width:470px;min-height:0;box-sizing:border-box;padding:calc(var(--st,0px) + 14px) 18px calc(var(--sb,0px) + 12px)}
+#gPass .gph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}#gPass h2{font-size:25px;line-height:1.2;font-weight:800;color:#fff}#gPass .gph p{margin-top:3px;font-size:15px;font-weight:700;color:#FFD873}
+#gPass .gpx{flex:none;width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;padding:0}#gPass .gpx svg{width:20px;height:20px}
+#gPass .gpl{display:flex;gap:7px;margin:14px 0 14px}#gPass .gpl button{flex:1;height:44px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);font-size:16px;font-weight:800;padding:0}
+#gPass .gpl .on{background:linear-gradient(180deg,#FFE08A,#F4C350 55%,#E3A73C);color:#12303B;border-color:transparent}
+#gPass .gpp{flex:1;min-height:0;max-height:660px;display:flex;flex-direction:column;box-sizing:border-box;margin-right:5px;padding:14px 14px 12px;border-radius:16px;color:#3A3526;background:repeating-radial-gradient(circle at 50% 120%,rgba(30,79,138,.06) 0 1px,transparent 1px 9px),linear-gradient(160deg,#FFFDF6,#F3EAD6);box-shadow:0 18px 44px rgba(0,0,0,.35),6px 6px 0 -1px #E4D8BE;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#gPass .gpp.r{animation:gpR .28s ease-out both}#gPass .gpp.l{animation:gpL .28s ease-out both}@keyframes gpR{from{transform:translateX(60px);opacity:0}}@keyframes gpL{from{transform:translateX(-60px);opacity:0}}
+#gPass .gpph{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6B6149}
+#gPass h3{margin:3px 0 10px;font-size:20px;line-height:1.2;font-weight:800;color:#1E3A46;text-wrap:balance}
+#gPass .gpgr{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:4px;max-height:calc(var(--rows)*76px)}
+#gPass .gps{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;container-type:size}
+#gPass .gps svg{width:100%;height:100%;overflow:visible}#gPass button.gps:active{transform:scale(.94)}
+#gPass .gps.no i{display:flex;align-items:center;justify-content:center;width:min(82cqw,82cqh);height:min(82cqw,82cqh);box-sizing:border-box;border:1.6px dashed #A99C7E;border-radius:50%;font-style:normal;font-size:16px;font-weight:700;color:#7A6F55}
+#gPass .gps.nx i{border:2px dashed #1F6F87;color:#17596D;font-weight:800;background:rgba(31,111,135,.09)}
+#gPass .gpbt{display:flex;align-items:center;gap:14px;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(107,97,73,.35)}#gPass .gpbig{flex:none;width:min(136px,19vh);height:min(136px,19vh)}#gPass .gpbig svg,#gPass .gpfin svg{display:block;width:100%;height:100%}
+#gPass .gpbt p{font-size:15px;line-height:1.35;font-weight:600;color:#5B5340}#gPass .gpbt b{display:block;font-size:18px;font-weight:800;color:#1E3A46}
+#gPass .gpfin{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}#gPass .gpfin svg{max-width:250px;max-height:250px}#gPass .gpft{padding:0 10px 14px;text-align:center;font-size:16px;font-weight:700;color:#3A3526}
+#gPass .gpnv{display:flex;align-items:center;justify-content:space-between;margin-top:16px}#gPass .gpnv button{min-width:52px;height:48px;border-radius:24px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}#gPass .gpnv #gpI{padding:0 24px}#gPass .gpnv button:disabled{opacity:.3}
+#gPass button:focus-visible{outline:3px solid #FFD873;outline-offset:2px}
+@media (min-width:700px){#gPass{position:fixed}}
+@media (max-height:700px){#gPass .gpl{margin:10px 0}#gPass .gpl button{height:44px}#gPass h2{font-size:22px}#gPass h3{font-size:18px;margin-bottom:6px}#gPass .gpp{padding:10px 12px 8px}#gPass .gpbig{width:92px;height:92px}#gPass .gpbt{margin-top:6px;padding-top:6px}#gPass .gpnv{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){#gPass,#gPass .gpp{animation:none!important}}
+.gplst ul{list-style:none;margin:6px 0 14px;padding:0}.gplst li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(30,58,70,.12);font-size:15px;line-height:1.35}
+.gplst .e{font-weight:700}.gplst .spk{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:rgba(31,111,135,.12);color:#17596D;display:flex;align-items:center;justify-content:center;padding:0}.gplst .spk svg{width:20px;height:20px}
 </style>
 </head><body>
 <div id="probe"></div>
@@ -2356,7 +2385,7 @@ function homeEnvelope(){const hc=$('#homeCard');if(hc){hc.hidden=true;hc.innerHT
 /* which lesson is next, as the home screen says it: grammar names the topic, then the lesson inside it */
 function lessonLine(c,ti,li,plain){const T=c.tiers[ti],L=T.lessons[li],P=patAt(c,ti,li);
   if(!P){const t=`Урок ${li+1} из ${T.lessons.length} · ${L.title}`;return plain?t:esc(t)}
-  const n=P.b-P.a,k=li-P.a+1,low=L.chk?'Проверка темы':`Урок ${k} из ${n}`;
+  const n=P.b-P.a-1,k=li-P.a+1,low=L.chk?'Проверка темы':`Урок ${k} из ${n}`;
   return plain?`${P.name} · ${L.chk?'проверка темы':'урок '+k+' из '+n}`:`Тема ${tpi(c,ti).indexOf(L.pat)+1} из ${tpi(c,ti).length} · <b>${esc(P.name)}</b><br>${esc(low)}`}
 function homeCourse(c,left){
   const ti=tierFor(c),T=c.tiers[ti],p=cprog(c,ti),nl=nextLesson(c,ti),L=T.lessons.length;
@@ -3079,7 +3108,7 @@ function gramTopics(){let el=$('#gTop');if(!el){el=document.createElement('div')
   const draw=keep=>{const ti=tierFor(c),T=c.tiers[ti],nl=nextLesson(c,ti),cur=nl>=0&&nl<T.lessons.length?T.lessons[nl].pat:-1,all=tpi(c,ti);
     el.innerHTML=`<div class="gth"><h2>Уровень и темы</h2><button class="ghx" id="gtX" aria-label="Закрыть">${ICON.x}</button></div>
       <div class="gtl">${c.tiers.map((x,i)=>`<button data-t="${i}" class="${i===ti?'on':''}" aria-pressed="${i===ti}">${esc(x.lv)}</button>`).join('')}</div>
-      <div class="gtb">${c.secs.filter(s=>(s.t||0)===ti).map(s=>`<h3>${esc(s.name)}</h3>`+s.pats.map(pi=>{const P=c.pats[pi],n=P.b-P.a,q=patDone(c,ti,pi),full=q>=n,on=pi===cur;
+      <div class="gtb">${c.secs.filter(s=>(s.t||0)===ti).map(s=>`<h3>${esc(s.name)}</h3>`+s.pats.map(pi=>{const P=c.pats[pi],n=gpN(P),q=Math.min(n,patDone(c,ti,pi)),full=patDone(c,ti,pi)>=P.b-P.a,on=pi===cur;
         return`<button data-p="${pi}" class="gtr${full?' full':''}${on?' cur':''}"><span class="gtp">${ghPl(full||on?'#F4C350':'#FFFFFF',34)}</span><span class="gtx"><b>${esc(P.name)}</b><small lang="en">${esc(P.ph||'')}</small>${q&&!full?`<i class="gbr"><i style="width:${(q/n*100).toFixed(0)}%"></i></i>`:''}</span><em>${full?'Пройдено':on?'Сейчас':q?`${q} из ${n}`:''}</em></button>`}).join('')).join('')}</div>`;
     $('#gtX').onclick=close;
     el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.goal='gram';S.sit='gram';S.ti.gr=+b.dataset.t;if(S.flight&&S.flight.cid)S.flight=null;save();draw()});
@@ -3090,16 +3119,16 @@ function gramTopics(){let el=$('#gTop');if(!el){el=document.createElement('div')
 /* ===== grammar edition: the end of a lesson — the stamp lands on a passport page, then the minutes of this lesson ===== */
 const GE_MON=['ЯНВАРЯ','ФЕВРАЛЯ','МАРТА','АПРЕЛЯ','МАЯ','ИЮНЯ','ИЮЛЯ','АВГУСТА','СЕНТЯБРЯ','ОКТЯБРЯ','НОЯБРЯ','ДЕКАБРЯ'];
 /* o: {top: the text round the ring, kind: 'lesson'|'topic'|'level', n, seed} */
-function geStamp(o){const ink=PV_INK[(o.seed||0)%PV_INK.length],d=dayDate(today()),date=d.getUTCDate()+' '+GE_MON[d.getUTCMonth()]+' '+d.getUTCFullYear(),rot=[-9,6,-5,10,-7,4][((o.n||0)+(o.seed||0))%6],F='font-family="Mont, Montserrat, sans-serif" text-anchor="middle"';
-  const top=o.top.toUpperCase().replace(/[…]+$/,''),fs=Math.min(13.5,305/(top.length*.76)),big=o.kind!=='lesson';let edge='';
-  if(big){let p='';for(let i=0;i<72;i++){const a=i/72*2*Math.PI,r=i%2?103:109;p+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}edge=`<path d="${p}Z" fill="none" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`}
+function geStamp(o){const ink=o.gold?'#5E3D00':PV_INK[(o.seed||0)%PV_INK.length],d=dayDate(o.day||today()),date=d.getUTCDate()+' '+GE_MON[d.getUTCMonth()]+' '+d.getUTCFullYear(),rot=[-9,6,-5,10,-7,4][(o.seed||0)%6],F='font-family="Mont, Montserrat, sans-serif" text-anchor="middle"';
+  const top=o.top.toUpperCase().replace(/[…]+$/,''),fs=Math.min(13.5,305/(top.length*.76)),big=o.kind!=='lesson'||o.gold;let edge='';
+  if(big){let p='';for(let i=0;i<72;i++){const a=i/72*2*Math.PI,r=i%2?103:109;p+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}edge=`<path d="${p}Z" fill="${o.gold?'url(#geG)':'none'}" stroke="${o.gold?'#B07D16':ink}" stroke-width="3" stroke-linejoin="round"/>`}
   else edge=`<circle r="106" fill="none" stroke="${ink}" stroke-width="5"/>`;
   const mid=o.kind==='lesson'?`${miniPlane(0,-32,.25,ink,-8)}<text y="6" ${F} font-size="13" font-weight="800" letter-spacing="3" fill="${ink}">УРОК</text><text y="46" ${F} font-size="42" font-weight="800" fill="${ink}">${o.n}</text>`
     :o.kind==='topic'?`${miniPlane(0,-26,.3,ink,-8)}<text y="22" ${F} font-size="23" font-weight="800" letter-spacing="2" fill="${ink}">ТЕМА</text><text y="42" ${F} font-size="14.5" font-weight="800" letter-spacing="1.2" fill="${ink}">ПРОЙДЕНА</text>`
     :`${miniPlane(0,-36,.22,ink,-8)}<text y="22" ${F} font-size="46" font-weight="800" fill="${ink}">${esc(o.n)}</text><text y="43" ${F} font-size="14.5" font-weight="800" letter-spacing="1.2" fill="${ink}">ПРОЙДЕН</text>`;
-  return`<svg class="gest" viewBox="-114 -114 228 228" aria-hidden="true"><defs><path id="geA" d="M0 80A80 80 0 1 1 .01 80"/><path id="geB" d="M-90 0A90 90 0 0 0 90 0"/>
-    <filter id="geI" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${o.seed||1}" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 5.1" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>
-    <g transform="rotate(${rot})" filter="url(#geI)">${edge}<circle r="98" fill="none" stroke="${ink}" stroke-width="1.6"/><circle r="69" fill="none" stroke="${ink}" stroke-width="1.6"/>
+  return`<svg class="gest${o.gold?' gold':''}" viewBox="-114 -114 228 228" aria-hidden="true"><defs><path id="geA" d="M0 80A80 80 0 1 1 .01 80"/><path id="geB" d="M-90 0A90 90 0 0 0 90 0"/>
+    <linearGradient id="geG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".45" stop-color="#F0BE45"/><stop offset="1" stop-color="#D29A28"/></linearGradient><filter id="geI" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${o.seed||1}" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 5.1" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>
+    <g transform="rotate(${rot})"${o.gold?'':' filter="url(#geI)"'}>${edge}<circle r="98" fill="none" stroke="${ink}" stroke-width="1.6"/><circle r="69" fill="none" stroke="${ink}" stroke-width="1.6"/>
     <text ${F} font-size="${fs.toFixed(1)}" font-weight="800" letter-spacing=".8" fill="${ink}"><textPath href="#geA" startOffset="50%">${esc(top)}</textPath></text>
     <text ${F} font-size="10.5" font-weight="800" letter-spacing=".8" fill="${ink}"><textPath href="#geB" startOffset="50%">${date}</textPath></text>${mid}</g></svg>`}
 /* time in words: under a minute in seconds, else whole minutes, as on the home screen */
@@ -3107,34 +3136,94 @@ function geDur(ms){const s=Math.round(ms/1000);return s<60?`${s} ${plural(s,'с�
 /* o: {kick, title, stamp?, ms, next:{t, sub?, go}, home, link?:{t, go}} */
 function gramEnd(o){let el=$('#gEnd');if(el)el.remove();el=document.createElement('div');el.id='gEnd';el.setAttribute('role','dialog');el.setAttribute('aria-label',o.title);
   const day=(S.dms||{})[today()]||0,showDay=Math.round(day/60000)>Math.round(o.ms/60000)&&day>=60000;
-  el.innerHTML=`<div class="gein"><p class="gek">${esc(o.kick)}</p><h2>${esc(o.title)}</h2>
-    <div class="gemid">${o.stamp?`<div class="gepg"><span class="gepl">Языковой паспорт</span>${geStamp(o.stamp)}</div>`:`<div class="gepn">${ghPl('#F4C350',190)}</div>`}</div>
-    <div class="gem"><p class="gek">${/^Урок|^Тема/.test(o.title)?'Практика в этом уроке':/полёт/.test(o.title+o.kick)?'Практика в итоговом полёте':'Практика за эту тренировку'}</p><p class="gen">${geDur(o.ms)}</p>${showDay?`<span class="ged">Сегодня — ${ghDur(Math.round(day/60000))}</span>`:''}</div>
+  el.innerHTML=`<div class="gein"><p class="gek">${esc(o.kick)}</p><h2>${esc(o.title)}</h2>${o.gold?`<p class="gegold">${esc(o.gold)}</p>`:''}
+    <div class="gemid">${o.stamp?`<button class="gepg" id="gePg" aria-label="Открыть языковой паспорт"><span class="gepl">Языковой паспорт</span>${geStamp(o.stamp)}</button>`:`<div class="gepn">${ghPl('#F4C350',190)}</div>`}</div>
+    <div class="gem"><p class="gek">${/^Урок|^Тема|^Проверка/.test(o.title)?'Практика в этом уроке':/полёт/.test(o.title+o.kick)?'Практика в итоговом полёте':'Практика за эту тренировку'}</p><p class="gen">${geDur(o.ms)}</p>${showDay?`<span class="ged">Сегодня — ${ghDur(Math.round(day/60000))}</span>`:''}</div>
     <div class="geb">${o.next?`<button class="gego" id="geGo">${esc(o.next.t)}${o.next.sub?`<small>${esc(o.next.sub)}</small>`:''}</button>`:''}<button class="geh" id="geHome">Домой</button>${o.link?`<button class="gel" id="geUp">${esc(o.link.t)}</button>`:''}</div></div>`;
   $('#app').appendChild(el);kbEl.blur();
   const bye=f=>()=>{el.classList.add('out');setTimeout(()=>el.remove(),260);f()};
   if(o.next)$('#geGo').onclick=bye(o.next.go);$('#geHome').onclick=bye(o.home);if(o.link)$('#geUp').onclick=bye(o.link.go);
+  {const g=$('#gePg');if(g)g.onclick=()=>gramPass(o.page||{})}
   const f=$('#geGo')||$('#geHome');try{f.focus({preventScroll:true})}catch(e){}
   if(o.stamp)setTimeout(()=>{if(el.isConnected)SFX.stamp()},620)}
 /* minutes of this lesson only: the flight keeps the total, st.la is the total at the end of the lesson before */
 function geMs(F,close){const st=stInit(F),ms=Math.max(0,(st.act||0)-(st.la||0));if(close)st.la=st.act||0;return ms}
-function geLesson(F,li){const c=CRS[F.cid],ti=F.ti,T=c.tiers[ti],P=patAt(c,ti,li),pi=c.pats.indexOf(P),n=P.b-P.a,k=li-P.a+1,full=patDone(c,ti,pi)>=n;
-  return{kick:P.name,title:full&&(k===n||T.lessons[li].chk)?'Тема пройдена':`Урок ${k} из ${n} пройден`,stamp:{top:P.name,kind:full&&(k===n||T.lessons[li].chk)?'topic':'lesson',n:k,seed:pi}}}
-function geNext(c,ti,li,nl){if(nl===c.tiers[ti].lessons.length)return{t:'Итоговый полёт'};const a=patAt(c,ti,li),b=patAt(c,ti,nl);return a===b?{t:'Следующий урок'}:{t:'Следующая тема',sub:b.name}}
+/* the stamp of a finished lesson: gold when there was no mistake and no hint; the topic's big stamp when the topic has just been completed */
+function geLesson(F,li){const c=CRS[F.cid],ti=F.ti,T=c.tiers[ti],P=patAt(c,ti,li),pi=c.pats.indexOf(P),n=gpN(P),k=li-P.a+1,chk=!!T.lessons[li].chk;
+  S.stamps=S.stamps||{};S.gt=S.gt||{};S.gold=S.gold||{};const key=gpKey(c,ti,li);if(!S.stamps[key])S.stamps[key]=today();
+  const clean=!chk&&!F.bad;if(clean)S.gold[key]=1;const top=chk||(patDone(c,ti,pi)>=P.b-P.a&&!S.gt[pi]);if(top&&!S.gt[pi])S.gt[pi]=today();save();
+  return{kick:P.name,title:top?'Тема пройдена':`Урок ${k} из ${n} пройден`,gold:clean?(top?'Последний урок — на золотую печать':'Без ошибок и подсказок'):'',page:{ti,pi},stamp:top?{top:P.name,kind:'topic',seed:pi}:{top:P.name,kind:'lesson',n:k,seed:gpSeed(pi,k),gold:clean}}}
+function geNext(c,ti,li,nl){if(nl===c.tiers[ti].lessons.length)return{t:'Итоговый полёт'};const a=patAt(c,ti,li),b=patAt(c,ti,nl);return a!==b?{t:'Следующая тема',sub:b.name}:c.tiers[ti].lessons[nl].chk?{t:'Проверка темы'}:{t:'Следующий урок'}}
+/* a lesson repeated from the passport: back to its page, and the lesson that was in progress is kept */
+function gramRepeat(F){const c=CRS[F.cid],pi=c.pats.indexOf(patAt(c,F.ti,F.li)),ti=F.ti;creditTime(F);const ms=geMs(F,true),r=geLesson(F,F.li),keep=F.keep||null;G.card=null;G.choosing=true;G.wait=performance.now()+864e5;Engine.stop();hush();
+  const out=()=>{G.choosing=false;goHome();S.flight=keep;save();renderHome()};S.flight=keep;save();
+  gramEnd(Object.assign(r,{ms,next:{t:'Вернуться в паспорт',go:()=>{out();gramPass({ti,pi})}},home:out}))}
 /* between two lessons of one session */
-function gramBetween(F,li,nl,up){const c=CRS[F.cid];creditTime(F);pvMark(pvFresh(flightKeys(F)));const ms=geMs(F,true);G.card=null;G.choosing=true;G.wait=performance.now()+864e5;Engine.stop();hush();setHeard('');save();
-  gramEnd(Object.assign(geLesson(F,li),{ms,next:Object.assign(geNext(c,F.ti,li,nl),{go:()=>{G.choosing=false;G.lastAct=Date.now();if(S.mode==='quiet')try{kbEl.focus({preventScroll:true})}catch(e){}Engine.start();G.wait=performance.now()+700}}),home:()=>{G.choosing=false;goHome()},
+function gramBetween(F,li,nl,up,bad){const c=CRS[F.cid];creditTime(F);pvMark(pvFresh(flightKeys(F)));const ms=geMs(F,true);G.card=null;G.choosing=true;G.wait=performance.now()+864e5;Engine.stop();hush();setHeard('');save();
+  gramEnd(Object.assign(geLesson({cid:F.cid,ti:F.ti,bad},li),{ms,next:Object.assign(geNext(c,F.ti,li,nl),{go:()=>{G.choosing=false;G.lastAct=Date.now();if(S.mode==='quiet')try{kbEl.focus({preventScroll:true})}catch(e){}Engine.start();G.wait=performance.now()+700}}),home:()=>{G.choosing=false;goHome()},
     link:up?{t:'Слишком легко? Перейти на '+c.tiers[up.ti].lv,go:()=>{G.choosing=false;S.ti[F.cid]=up.ti;S.lv=[1,2,3][up.ti];S.flight=null;save();startFlight('lesson',{cid:c.id,ti:up.ti,li:Math.max(0,nextLesson(c,up.ti))})}}:null}))}
 /* the session is over: stopped in the middle of a lesson, or nothing follows */
 function gramSummary(F,stopped){const c=CRS[F.cid],ti=F.ti,T=c.tiers[ti],st=stInit(F);creditTime(F);pvMark(pvFresh(flightKeys(F)));
   const go=(k,x)=>()=>startFlight(k,Object.assign({cid:c.id,ti},x||{})),home=()=>renderHome();
   if(stopped&&F.i<F.cards.length){const ms=geMs(F);if(ms<5000){renderHome();return}renderHome();
     const P=F.kind==='lesson'?patAt(c,ti,F.li):null;
-    gramEnd({kick:P?P.name:'Уровень '+T.lv,title:P?`Урок ${F.li-P.a+1} из ${P.b-P.a} на паузе`:F.kind==='final'?'Итоговый полёт на паузе':'Тренировка на паузе',ms,next:{t:'Продолжить',go:go('continue')},home});return}
+    gramEnd({kick:P?P.name:'Уровень '+T.lv,title:P?(T.lessons[F.li].chk?'Проверка темы на паузе':`Урок ${F.li-P.a+1} из ${gpN(P)} на паузе`):F.kind==='final'?'Итоговый полёт на паузе':'Тренировка на паузе',ms,next:{t:'Продолжить',go:go('continue')},home});return}
   const ms=geMs(F,true),nl=nextLesson(c,ti),L=T.lessons.length;renderHome();
-  if(F.kind==='final'){const nt=c.tiers[ti+1];gramEnd({kick:'Итоговый полёт',title:`Уровень ${T.lv} пройден`,stamp:{top:'Say It to Fly',kind:'level',n:T.lv,seed:ti},ms,next:nt?{t:'Перейти на '+nt.lv,go:()=>{S.ti[c.id]=ti+1;save();startFlight('lesson',{cid:c.id,ti:ti+1,li:Math.max(0,nextLesson(c,ti+1))})}}:null,home});return}
+  if(F.kind==='final'){S.stamps=S.stamps||{};const fk=tkey(c,ti)+'.fin';if(!S.stamps[fk]){S.stamps[fk]=today();save()}const nt=c.tiers[ti+1];gramEnd({kick:'Итоговый полёт',title:`Уровень ${T.lv} пройден`,page:{ti,pi:-1},stamp:{top:'Say It to Fly',kind:'level',n:T.lv,seed:ti},ms,next:nt?{t:'Перейти на '+nt.lv,go:()=>{S.ti[c.id]=ti+1;save();startFlight('lesson',{cid:c.id,ti:ti+1,li:Math.max(0,nextLesson(c,ti+1))})}}:null,home});return}
   if(F.kind==='lesson'&&patAt(c,ti,F.li)){const nx=nl>=0&&nl<=L?Object.assign(geNext(c,ti,F.li,nl),{go:nl===L?go('final'):go('lesson',{li:nl})}):null;gramEnd(Object.assign(geLesson(F,F.li),{ms,next:nx,home}));return}
   gramEnd({kick:'Уровень '+T.lv,title:'Тренировка окончена',ms,next:nl>=0&&nl<L?{t:'Следующий урок',go:go('lesson',{li:nl})}:null,home})}
+
+/* ===== grammar edition: the language passport — a page per topic, a stamp per lesson, a gold one for a clean lesson, a big one for the topic ===== */
+const GP={pi:0,ti:0,el:null,after:null};
+/* lessons of a topic without the check at its end */
+function gpN(P){return P.b-P.a-1}
+function gpKey(c,ti,li){return tkey(c,ti)+'.'+li}
+function gpGold(c,ti,li){return!!(S.gold&&S.gold[gpKey(c,ti,li)])}
+function gpSeed(pi,k){return pi*5+k}
+/* a hint or a mistake: this lesson's stamp will not be gold */
+function gpSpoil(){const F=G.F;if(F&&F.cid&&gramEd())F.bad=1}
+function gpDM(d){const x=dayDate(d);return String(x.getUTCDate()).padStart(2,'0')+'.'+String(x.getUTCMonth()+1).padStart(2,'0')}
+function gpSum(){const c=CRS.gr;let n=0,g=0;c.tiers.forEach((T,ti)=>cprog(c,ti).done.forEach(i=>{if(T.lessons[i]&&!T.lessons[i].chk){n++;if(gpGold(c,ti,i))g++}}));return{n,g}}
+function gpSumT(){const{n,g}=gpSum();return n?`${fmt(n)} ${plural(n,'печать','печати','печатей')}${g?` · ${fmt(g)} ${plural(g,'золотая','золотые','золотых')}`:''}`:'Первая печать — за первый урок'}
+function gpSmall(k,seed,day,gold,id){const ink=gold?'#5E3D00':PV_INK[seed%PV_INK.length],rot=[-9,6,-5,10,-7,4][seed%6],F='font-family="Mont, Montserrat, sans-serif" text-anchor="middle" font-weight="800"';let e='';
+  if(gold){let p='';for(let i=0;i<40;i++){const a=i/40*2*Math.PI,r=i%2?34.5:37.5;p+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}e=`<path d="${p}Z" fill="url(#gpG)" stroke="#B07D16" stroke-width="1"/><circle r="30" fill="none" stroke="${ink}" stroke-width="1.2"/>`}
+  else e=`<circle r="35.5" fill="none" stroke="${ink}" stroke-width="2.8"/><circle r="30.5" fill="none" stroke="${ink}" stroke-width="1"/>`;
+  return`<svg viewBox="-40 -40 80 80" aria-hidden="true"><g transform="rotate(${rot})">${e}${miniPlane(0,-16,.1,ink,-8)}<text y="${day?9:12}" ${F} font-size="22" fill="${ink}">${k}</text>${day?`<text y="21" ${F} font-size="9.5" fill="${ink}">${gpDM(day)}</text>`:''}</g></svg>`}
+function gpPage(){const c=CRS.gr,ti=GP.ti,ix=tpi(c,ti),T=c.tiers[ti],p=cprog(c,ti);
+  if(GP.pi<0){const day=S.stamps&&S.stamps[tkey(c,ti)+'.fin'];return`<div class="gpph"><span>Уровень ${T.lv}</span></div><h3>Итоговый полёт</h3><div class="gpfin">${p.fin?geStamp({top:'Say It to Fly',kind:'level',n:T.lv,seed:ti,day}):`<svg viewBox="-114 -114 228 228" aria-hidden="true"><circle r="104" fill="none" stroke="#8C7F62" stroke-width="2" stroke-dasharray="7 7"/><text y="18" text-anchor="middle" font-family="Mont, Montserrat, sans-serif" font-size="52" font-weight="800" fill="#8C7F62">${T.lv}</text></svg>`}</div><p class="gpft">${p.fin?`Уровень ${T.lv} пройден`:'Печать за уровень появится после итогового полёта'}</p>`}
+  const P=c.pats[GP.pi],n=gpN(P),nl=nextLesson(c,ti);let h='',left=0;
+  for(let k=1;k<=n;k++){const li=P.a+k-1,ok=p.done.includes(li),gold=ok&&gpGold(c,ti,li);if(!ok)left++;
+    h+=ok?`<button data-li="${li}" class="gps" aria-label="Урок ${k}, ${gold?'золотая печать':'печать есть'}">${gpSmall(k,gpSeed(GP.pi,k),S.stamps&&S.stamps[gpKey(c,ti,li)],gold)}</button>`:`<span class="gps no${li===nl?' nx':''}" role="img" aria-label="Урок ${k}, печати пока нет"><i>${k}</i></span>`}
+  const full=patDone(c,ti,GP.pi)>=P.b-P.a,day=(S.gt||{})[GP.pi]||(S.stamps||{})[gpKey(c,ti,P.b-1)]||(S.stamps||{})[gpKey(c,ti,P.b-2)];
+  return`<div class="gpph"><span>Уровень ${T.lv}</span><span>Тема ${ix.indexOf(GP.pi)+1} из ${ix.length}</span></div><h3>${esc(P.name)}</h3><div class="gpgr" style="--rows:${Math.ceil(n/5)}">${h}</div>
+    <div class="gpbt"><div class="gpbig">${full?geStamp({top:P.name,kind:'topic',seed:GP.pi,day}):'<svg viewBox="-114 -114 228 228" aria-hidden="true"><circle r="104" fill="none" stroke="#8C7F62" stroke-width="2.5" stroke-dasharray="8 8"/><g opacity=".6">'+miniPlane(0,0,.5,'#8C7F62',-8)+'</g></svg>'}</div><p>${full?'<b>Тема пройдена</b>':left?`<b>${left===n?`${n} ${plural(n,'урок','урока','уроков')}`:`${plural(left,'Остался','Осталось','Осталось')} ${left} ${plural(left,'урок','урока','уроков')}`}</b>до большой печати за тему`:'<b>Осталась проверка</b>и будет большая печать за тему'}</p></div>`}
+function gpList(ti){return[...tpi(CRS.gr,ti),-1]}
+function gpDraw(dir){const el=GP.el,c=CRS.gr,L=gpList(GP.ti),i=L.indexOf(GP.pi);
+  el.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".45" stop-color="#F0BE45"/><stop offset="1" stop-color="#D29A28"/></linearGradient></defs></svg>
+    <div class="gpin"><div class="gph"><div><h2>Языковой паспорт</h2><p>${gpSumT()}</p></div><button class="gpx" id="gpX" aria-label="Закрыть">${ICON.x}</button></div>
+    <div class="gpl">${c.tiers.map((x,k)=>`<button data-t="${k}" class="${k===GP.ti?'on':''}" aria-pressed="${k===GP.ti}">${esc(x.lv)}</button>`).join('')}</div>
+    <div class="gpp${dir?dir>0?' r':' l':''}" id="gpP">${gpPage()}</div>
+    <div class="gpnv"><button id="gpA" aria-label="Предыдущая страница" ${i<=0?'disabled':''}>${GP_AR(1)}</button><button id="gpI">Все темы</button><button id="gpB" aria-label="Следующая страница" ${i>=L.length-1?'disabled':''}>${GP_AR(0)}</button></div></div>`;
+  $('#gpX').onclick=gpClose;$('#gpA').onclick=()=>gpGo(-1);$('#gpB').onclick=()=>gpGo(1);$('#gpI').onclick=gpIndex;
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{GP.ti=+b.dataset.t;GP.pi=gpStart(GP.ti);gpDraw()});
+  let sw=0;const pg=$('#gpP');let x0=null,y0=0;pg.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;sw=0};
+  pg.onpointerup=e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){sw=1;gpGo(dx<0?1:-1)}};pg.onpointercancel=()=>{x0=null};
+  el.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{if(!sw)gpLesson(+b.dataset.li)})}
+function GP_AR(l){return`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${l?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`}
+function gpGo(d){const L=gpList(GP.ti),i=L.indexOf(GP.pi)+d;if(i<0||i>=L.length)return;GP.pi=L[i];SFX.turn&&SFX.turn();gpDraw(d)}
+/* open on the topic being learned; if it has no stamps yet, on the one with the latest stamp */
+function gpStart(ti){const c=CRS.gr,T=c.tiers[ti],nl=nextLesson(c,ti),L=T.lessons;if(nl<0||nl>=L.length)return-1;const cur=L[nl].pat;if(patDone(c,ti,cur))return cur;let b=cur,bd=0;
+  cprog(c,ti).done.forEach(i=>{const d=(S.stamps||{})[gpKey(c,ti,i)]||0;if(L[i]&&d>=bd){bd=d;b=L[i].pat}});return b}
+function gramPass(o){o=o||{};const c=CRS.gr;GP.after=o.after||null;GP.ti=o.ti!=null?o.ti:tierFor(c);GP.pi=o.pi!=null?o.pi:gpStart(GP.ti);
+  let el=$('#gPass');if(el)el.remove();el=document.createElement('div');el.id='gPass';el.setAttribute('role','dialog');el.setAttribute('aria-label','Языковой паспорт');$('#app').appendChild(el);GP.el=el;gpDraw()}
+function gpClose(){const el=GP.el;if(!el)return;GP.el=null;el.classList.add('out');setTimeout(()=>el.remove(),240);const a=GP.after;GP.after=null;a&&a()}
+function gpIndex(){const c=CRS.gr,ti=GP.ti;openSheet(sheetHead('Темы уровня '+c.tiers[ti].lv)+`<ul class="pvidx">${gpList(ti).map(pi=>{if(pi<0)return`<li><button data-pi="-1"><span class="nm">Итоговый полёт</span><span class="ct">${cprog(c,ti).fin?'✓':''}</span></button></li>`;const P=c.pats[pi],n=gpN(P),d=Math.min(n,patDone(c,ti,pi));return`<li><button data-pi="${pi}"><span class="nm">${esc(P.name)}</span><span class="ct">${d?`${d} из ${n}`:''}</span></button></li>`}).join('')}</ul>`,el=>{
+  el.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{closeSheet();GP.pi=+b.dataset.pi;gpDraw()});const k=el.querySelector(`[data-pi="${GP.pi}"]`);if(k)setTimeout(()=>k.scrollIntoView({block:'center'}),60)})}
+/* a stamp: what was said in this lesson, and the way to a gold one */
+function gpLesson(li){const c=CRS.gr,ti=GP.ti,pi=GP.pi,L=c.tiers[ti].lessons[li],P=c.pats[pi],k=li-P.a+1,gold=gpGold(c,ti,li);
+  openSheet(sheetHead('Урок '+k)+`<p class="lcan">${gold?'Золотая печать: урок пройден без ошибок и подсказок.':'Печать станет золотой, если пройти урок без ошибок и подсказок.'}</p><div class="gplst">${letterList(L.items.map(p=>p.id))}</div><button class="btn${gold?' sec':''}" id="gpRe">Пройти ещё раз</button>`,el=>{
+    bindLetter(el);$('#gpRe').onclick=()=>{closeSheet();const keep=flightLeft();GP.after=null;if(GP.el){GP.el.remove();GP.el=null}const e=$('#gEnd');if(e)e.remove();G.choosing=false;
+      startFlight('lesson',{cid:c.id,ti,li});if(G.F){G.F.rep=1;G.F.keep=keep&&!keep.rep?keep:keep&&keep.keep||null;save()}}})}
 
 /* ===== passport & stamps: a stamp for each lesson (course) or topic (word lists); the course ends with a visa ===== */
 function topicsOf(sid){const s=SITS[sid];if(!s)return[];if(s.topics)return s.topics;
@@ -3353,7 +3442,7 @@ function pvPageHTML(sec,pi,fresh){const p=sec.pages[pi];if(!p)return'';const cod
 /* ---------- the book ---------- */
 const PV={el:null,sec:null,pi:0,fresh:null,after:null,moment:false,ids:[]};
 function pvStats(sec){const n=pvCount(sec);return`${fmt(n)} ${visaW(n)} из ${fmt(sec.total)}`}
-function openPassport(o){o=o||{};if(!DATA&&!curCourse()){loadWords().then(()=>openPassport(o)).catch(()=>toast('Не получилось загрузить слова'));return}
+function openPassport(o){o=o||{};if(gramEd())return gramPass();if(!DATA&&!curCourse()){loadWords().then(()=>openPassport(o)).catch(()=>toast('Не получилось загрузить слова'));return}
   PV.ids=pvSections();const id=o.sec||PV.ids[0],sec=pvSec(id);if(!sec||!sec.pages.length){toast(gramEd()?'Паспорт пока пуст — первые печати появятся после урока':'Паспорт пока пуст — первые визы появятся после полёта');return}
   PV.sec=sec;PV.fresh=new Set(o.fresh||[]);PV.after=o.after||null;PV.moment=!!o.moment;
   let pi=-1;if(PV.fresh.size){for(const k of PV.fresh){const i=pvPageOf(sec,k);if(i>=0&&(pi<0||i<pi))pi=i}}
@@ -3790,7 +3879,7 @@ function startFlight(kind,opt){
   if(F.i===0){const T=F.cid?CRS[F.cid].tiers[F.ti]:null;
     const GP=F.cid&&F.kind==='lesson'?patAt(CRS[F.cid],F.ti,F.li):null,GL=GP?T.lessons[F.li]:null;
     const title=F.kind==='trial'?'Пробный полёт':GP?GP.name:F.kind==='lesson'?`Урок ${F.li+1} · ${T.lessons[F.li].title}`:F.kind==='final'?'Итоговый полёт':F.kind==='review'?'Повторение':F.kind==='round'?'Ещё круг':F.kind==='record'?'На рекорд':F.kind==='base'?'Проверка базы':hudLabel(F)?'Тема · '+hudLabel(F):'';
-    const sub=F.kind==='trial'?'Две фразы: послушай, повтори, потом вспомни':GP?(GL.chk?'Проверка темы':`Урок ${F.li-GP.a+1} из ${GP.b-GP.a}`):F.kind==='lesson'?T.lessons[F.li].can:F.kind==='final'?'Все фразы уровня вперемешку':F.kind==='review'?'Фразы прошлых дней — по памяти':F.kind==='round'?'Быстро, пока не станут золотыми':F.kind==='base'?'Знакомые слова '+((SITS[F.sid]||{}).base||'A1–B1')+': скажи по-английски. Не знаешь — жми «Не знаю»':(F.kind==='words'||F.kind==='more')?(SITS[F.sid]&&SITS[F.sid].coll?'Послушай и повтори → потом по памяти':'Слово → предложение → по памяти'):'';
+    const sub=F.kind==='trial'?'Две фразы: послушай, повтори, потом вспомни':GP?(GL.chk?'Проверка темы':`Урок ${F.li-GP.a+1} из ${GP.b-GP.a-1}`):F.kind==='lesson'?T.lessons[F.li].can:F.kind==='final'?'Все фразы уровня вперемешку':F.kind==='review'?'Фразы прошлых дней — по памяти':F.kind==='round'?'Быстро, пока не станут золотыми':F.kind==='base'?'Знакомые слова '+((SITS[F.sid]||{}).base||'A1–B1')+': скажи по-английски. Не знаешь — жми «Не знаю»':(F.kind==='words'||F.kind==='more')?(SITS[F.sid]&&SITS[F.sid].coll?'Послушай и повтори → потом по памяти':'Слово → предложение → по памяти'):'';
     if(title){banner(title,sub);G.wait=performance.now()+1900}}
 }
 /* ---------- the HUD: altitude, the streak, progress of the lesson or topic ---------- */
@@ -3827,7 +3916,8 @@ function continueSession(F){const st=stInit(F);
     const sub=`${done} · ${said} ${plural(said,'фраза','фразы','фраз')}${gold?` · ${gold} сразу`:''}`;
     const li=F.li;
     const up=li===0&&said>0&&gold===(F.list||[]).length&&F.ti<c.tiers.length-1?{ti:F.ti+1,name:c.tiers[F.ti+1].name}:null;
-    if(gramEd()&&c.pats&&nl>=0&&nl<=L){if(nl<L)appendPart(F,buildLesson(c,F.ti,nl),'lesson',nl);else appendPart(F,buildFinal(c,F.ti),'final',L);gramBetween(F,li,nl,up);return true}
+    if(gramEd()&&c.pats&&F.rep){gramRepeat(F);return true}
+    if(gramEd()&&c.pats&&nl>=0&&nl<=L){const bad=F.bad;if(nl<L)appendPart(F,buildLesson(c,F.ti,nl),'lesson',nl);else appendPart(F,buildFinal(c,F.ti),'final',L);gramBetween(F,li,nl,up,bad);return true}
     if(nl>=0&&nl<L){appendPart(F,buildLesson(c,F.ti,nl),'lesson',nl);stampMoment(it,li,sub,c.pats?lessonLine(c,F.ti,nl,true):`Урок ${nl+1} · ${T.lessons[nl].title}`,{up});return true}
     if(nl===L){appendPart(F,buildFinal(c,F.ti),'final',L);stampMoment(it,li,sub,gramEd()?'Итоговый полёт → печать':'Итоговый полёт → виза');return true}
     return false}
@@ -3891,7 +3981,7 @@ function stampMoment(it,i,sub,nextTxt,opt){opt=opt||{};const fx=$('#stampFx'),vi
   const up=$('#sfUp');if(up)up.onclick=()=>{G.choosing=false;$('#stampFx').hidden=true;$('#vFlight').classList.remove('choosing');S.ti[F.cid]=opt.up.ti;S.lv=[1,2,3][opt.up.ti];S.flight=null;save();const c=CRS[F.cid];startFlight('lesson',{cid:c.id,ti:opt.up.ti,li:Math.max(0,nextLesson(c,opt.up.ti))})};
 }
 function hideStampFx(){$('#vFlight').classList.remove('choosing');const fx=$('#stampFx');if(fx.hidden)return;fx.classList.add('out');setTimeout(()=>{fx.hidden=true;fx.innerHTML=''},350)}
-function appendPart(F,nf,kind,li){audForFlight(nf);const base=F.cards.length;F.cards.push(...nf.cards);F.kind=kind;F.li=li;F.list=nf.list;F.ph={};F.re={};F.sp=nf.sp>=0?base+nf.sp:-1;G.spShown=false;save();paintHud()}
+function appendPart(F,nf,kind,li){audForFlight(nf);const base=F.cards.length;F.cards.push(...nf.cards);F.kind=kind;F.li=li;F.bad=0;F.list=nf.list;F.ph={};F.re={};F.sp=nf.sp>=0?base+nf.sp:-1;G.spShown=false;save();paintHud()}
 function trialDone(F){G.card=null;sceneStop();Engine.stop();kbEl.hidden=true;hush();creditTime(F);S.flight=null;G.F=null;save();onb(5,{trial:true,said:stInit(F).said})}
 function stopSession(){const F=G.F;if(!F){renderHome();return}if(F.kind==='trial')return trialDone(F);G.card=null;G.choosing=false;$('#stampFx').hidden=true;$('#vFlight').classList.remove('choosing');sceneStop();Engine.stop();kbEl.hidden=true;kbEl.blur();hush();
   const st=stInit(F);st.ms+=Date.now()-(st.t0||Date.now());st.t0=Date.now();creditTime(F);if(st.said>0)S.week[today()]=1;
@@ -4029,7 +4119,7 @@ function readCov(cands,ws){let best=0,last=false;if(!ws.length)return{cv:1,last:
     ws.forEach((w,i)=>{if(h.some(x=>x===w||subc(w,x)<=.35)){hit++;if(i===ws.length-1)lh=true}});
     const cv=hit/ws.length;if(cv>best||(cv===best&&lh)){best=cv;last=lh}}
   return{cv:best,last}}
-function ladderReveal(g){if(g.c&&g.phase==='try'&&!(g.steps[g.si]&&g.steps[g.si].mix))oweMark(g.c.k);g.spr=makeCard(ladderSpec(g,true));sayModel(g)}
+function ladderReveal(g){if(g.phase==='try')gpSpoil();if(g.c&&g.phase==='try'&&!(g.steps[g.si]&&g.steps[g.si].mix))oweMark(g.c.k);g.spr=makeCard(ladderSpec(g,true));sayModel(g)}
 function ladderTick(g,dt,y0,y1){
   g.t+=dt;g.alpha=Math.min(1,g.t*4);const n=g.steps.length;
   const ty=g.txt?y0:y0+(y1-y0)*.7*(g.si/Math.max(1,n-1));if(g.y<-100)g.y=ty;g.y+=(ty-g.y)*Math.min(1,dt*5);g.x=W/2;
@@ -4040,7 +4130,7 @@ function ladderTick(g,dt,y0,y1){
   if(g.phase==='read'){if(quiet>9000*paceK()&&!g.nudged){g.nudged=true;setHeard('Прочитай это предложение вслух — или нажми «Дальше»','near')}return}
   if(g.phase==='listen'&&quiet>8000&&!g.nudged){g.nudged=true;setHeard('Не слышу — повтори вслух. Нажми на карточку, чтобы послушать ещё раз','near')}
   else if(g.phase==='listen'&&quiet>16000)ladderAdvance(g,false,true);
-  else if(g.phase==='try'&&quiet>5000*paceK()&&!g.hinted){g.hinted=true;if(g.c&&!(g.steps[g.si]&&g.steps[g.si].mix))oweMark(g.c.k);const w=g.tg.say.split(' ');setHeard('Подскажу начало: '+w.slice(0,w.length>4?2:1).join(' ')+' …','near')}
+  else if(g.phase==='try'&&quiet>5000*paceK()&&!g.hinted){g.hinted=true;gpSpoil();if(g.c&&!(g.steps[g.si]&&g.steps[g.si].mix))oweMark(g.c.k);const w=g.tg.say.split(' ');setHeard('Подскажу начало: '+w.slice(0,w.length>4?2:1).join(' ')+' …','near')}
   else if(g.phase==='try'&&quiet>10000*paceK()){setHeard('Послушай и повтори');ladderReveal(g)}
 }
 function ladderAdvance(g,recalled,soft,narr){if(g.busy)return;g.busy=true;Engine.mark();tickAct();if(soft)g.soft=true;
@@ -4170,7 +4260,7 @@ function synonym(y){const g=G.card,F=G.F;if(!g||g.done)return;diagLog(g,'син�
   setHeard(`${y.en} — близко · точнее: ${g.tg.say}`,'near');const x=st(g.c.k),t=today();x.rv=t;x.due=t+1;x.seen=x.seen||t;F.res[g.c.k]='syn';reask(g.c.k,'w-re');
   F.i++;S.flight=F;save();paintHud();reveal()}
 function miss(why){
-  const g=G.card,F=G.F;if(!g||g.done)return;diagLog(g,why==='dk'?'не знаю':why==='time'?'время':'✗');g.done=true;F.combo=0;tickAct();
+  const g=G.card,F=G.F;if(!g||g.done)return;diagLog(g,why==='dk'?'не знаю':why==='time'?'время':'✗');g.done=true;gpSpoil();F.combo=0;tickAct();
   const c=g.c;
   if(c.t==='c-qc'){qcMiss(c.k,F);setHeard('Добавили в изучение','');F.i++;S.flight=F;save();paintHud();reveal();return}
   if(c.t==='w-probe'){shown(c.k);F.res[c.k]='new'}else{badAns(c.k);oweMark(c.k);F.res[c.k]=why==='dk'?'dk':'miss'}
