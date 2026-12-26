@@ -1499,6 +1499,31 @@ button.obru.pulse{animation:obPulse 1.2s ease-in-out infinite;border-radius:22px
 .pvview[hidden]{display:none!important}
 
 html.iosapp{min-height:calc(100% + env(safe-area-inset-top))}html.iosapp,html.iosapp body{background:#1C6273!important}html.iosapp #app{bottom:auto;left:0;right:0}
+/* ---------- the end of a lesson ---------- */
+#gEnd{position:absolute;inset:0;z-index:14;display:flex;justify-content:center;overflow-y:auto;color:#fff;font-family:Mont,Montserrat,system-ui,sans-serif;text-align:center;background:radial-gradient(120% 55% at 92% 0%,rgba(120,190,215,.30) 0%,rgba(120,190,215,0) 62%),linear-gradient(180deg,#071B2E 0%,#0B2E45 46%,#124A5E 78%,#1C6273 100%);animation:geIn .3s ease-out both;transition:opacity .24s}
+#gEnd.out{opacity:0;pointer-events:none}
+#gEnd p{margin:0}#gEnd button{font-family:inherit;cursor:pointer}
+#gEnd .gein{display:flex;flex-direction:column;width:100%;max-width:430px;min-height:100%;height:max-content;box-sizing:border-box;padding:calc(var(--st,0px) + 28px) 24px calc(var(--sb,0px) + 14px)}
+#gEnd .gek{font-size:17px;line-height:1.3;font-weight:700;color:rgba(255,255,255,.86)}
+#gEnd h2{margin:6px 0 0;font-size:28px;line-height:1.2;font-weight:800;color:#fff;text-wrap:balance}
+#gEnd .gemid{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 0}
+#gEnd .gepg{position:relative;width:min(72vw,280px,36vh);aspect-ratio:1/1.12;border-radius:14px;transform:rotate(-3deg);background:repeating-radial-gradient(circle at 50% 120%,rgba(30,79,138,.07) 0 1px,transparent 1px 9px),linear-gradient(160deg,#FFFDF6,#F3EAD6);box-shadow:0 18px 44px rgba(0,0,0,.38),7px 7px 0 -1px #E4D8BE;animation:gePg .45s cubic-bezier(.2,.8,.3,1) both}
+#gEnd .gepl{position:absolute;left:0;right:0;top:4.2%;font-size:12px;font-weight:800;letter-spacing:.6px;color:#5B5340}
+#gEnd .gest{position:absolute;left:7%;top:13%;width:86%;height:auto;aspect-ratio:1;mix-blend-mode:multiply;animation:geSt .42s cubic-bezier(.3,0,.2,1) .5s both}
+#gEnd .gepn svg{display:block;filter:drop-shadow(0 0 18px rgba(244,195,80,.5))}
+#gEnd .gen{margin-top:2px;font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-1px}
+#gEnd .ged{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:16px;background:rgba(255,255,255,.12);font-size:15px;font-weight:700}
+#gEnd .geb{margin-top:24px}
+#gEnd .gego{display:block;width:100%;min-height:60px;padding:9px 18px;border:0;border-radius:30px;background:linear-gradient(180deg,#FFE08A,#F4C350 55%,#E3A73C);color:#12303B;font-size:19px;font-weight:800;box-shadow:0 0 30px rgba(244,195,80,.4)}
+#gEnd .gego small{display:block;margin-top:1px;font-size:14px;font-weight:700}#gEnd .gego:active{transform:scale(.98)}
+#gEnd .geh,#gEnd .gel{display:block;width:100%;min-height:48px;border:0;background:none;color:#fff;font-size:17px;font-weight:700}#gEnd .gel{font-size:15px;color:#FFD873}
+#gEnd button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes geIn{from{opacity:0}}@keyframes gePg{from{opacity:0;transform:translateY(26px) rotate(1deg)}}
+@keyframes geSt{0%{opacity:0;transform:scale(1.9)}60%{opacity:1;transform:scale(.95)}100%{opacity:1;transform:none}}
+@media (max-height:700px){#gEnd .gein{padding-top:calc(var(--st,0px) + 18px)}#gEnd h2{font-size:25px}#gEnd .gemid{padding:12px 0}#gEnd .gen{font-size:38px}#gEnd .geb{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){#gEnd,#gEnd .gepg,#gEnd .gest{animation:none}}
+@media (min-width:700px){#gEnd{position:fixed}}
+@media (max-height:700px){#gEnd .gepg{width:min(60vw,32vh)}#gEnd .gel{min-height:44px}}
 </style>
 </head><body>
 <div id="probe"></div>
@@ -3062,6 +3087,55 @@ function gramTopics(){let el=$('#gTop');if(!el){el=document.createElement('div')
       if(full){save();el.remove();startFlight('lesson',{cid:c.id,ti,li:P.a});return}S.gj[tkey(c,ti)]=P.a;save();close()});
     const k=el.querySelector('.cur');if(k)k.scrollIntoView({block:'center'})};draw()}
 
+/* ===== grammar edition: the end of a lesson — the stamp lands on a passport page, then the minutes of this lesson ===== */
+const GE_MON=['ЯНВАРЯ','ФЕВРАЛЯ','МАРТА','АПРЕЛЯ','МАЯ','ИЮНЯ','ИЮЛЯ','АВГУСТА','СЕНТЯБРЯ','ОКТЯБРЯ','НОЯБРЯ','ДЕКАБРЯ'];
+/* o: {top: the text round the ring, kind: 'lesson'|'topic'|'level', n, seed} */
+function geStamp(o){const ink=PV_INK[(o.seed||0)%PV_INK.length],d=dayDate(today()),date=d.getUTCDate()+' '+GE_MON[d.getUTCMonth()]+' '+d.getUTCFullYear(),rot=[-9,6,-5,10,-7,4][((o.n||0)+(o.seed||0))%6],F='font-family="Mont, Montserrat, sans-serif" text-anchor="middle"';
+  const top=o.top.toUpperCase().replace(/[…]+$/,''),fs=Math.min(13.5,305/(top.length*.76)),big=o.kind!=='lesson';let edge='';
+  if(big){let p='';for(let i=0;i<72;i++){const a=i/72*2*Math.PI,r=i%2?103:109;p+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}edge=`<path d="${p}Z" fill="none" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`}
+  else edge=`<circle r="106" fill="none" stroke="${ink}" stroke-width="5"/>`;
+  const mid=o.kind==='lesson'?`${miniPlane(0,-32,.25,ink,-8)}<text y="6" ${F} font-size="13" font-weight="800" letter-spacing="3" fill="${ink}">УРОК</text><text y="46" ${F} font-size="42" font-weight="800" fill="${ink}">${o.n}</text>`
+    :o.kind==='topic'?`${miniPlane(0,-26,.3,ink,-8)}<text y="22" ${F} font-size="23" font-weight="800" letter-spacing="2" fill="${ink}">ТЕМА</text><text y="42" ${F} font-size="14.5" font-weight="800" letter-spacing="1.2" fill="${ink}">ПРОЙДЕНА</text>`
+    :`${miniPlane(0,-36,.22,ink,-8)}<text y="22" ${F} font-size="46" font-weight="800" fill="${ink}">${esc(o.n)}</text><text y="43" ${F} font-size="14.5" font-weight="800" letter-spacing="1.2" fill="${ink}">ПРОЙДЕН</text>`;
+  return`<svg class="gest" viewBox="-114 -114 228 228" aria-hidden="true"><defs><path id="geA" d="M0 80A80 80 0 1 1 .01 80"/><path id="geB" d="M-90 0A90 90 0 0 0 90 0"/>
+    <filter id="geI" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${o.seed||1}" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 5.1" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>
+    <g transform="rotate(${rot})" filter="url(#geI)">${edge}<circle r="98" fill="none" stroke="${ink}" stroke-width="1.6"/><circle r="69" fill="none" stroke="${ink}" stroke-width="1.6"/>
+    <text ${F} font-size="${fs.toFixed(1)}" font-weight="800" letter-spacing=".8" fill="${ink}"><textPath href="#geA" startOffset="50%">${esc(top)}</textPath></text>
+    <text ${F} font-size="10.5" font-weight="800" letter-spacing=".8" fill="${ink}"><textPath href="#geB" startOffset="50%">${date}</textPath></text>${mid}</g></svg>`}
+/* time in words: under a minute in seconds, else whole minutes, as on the home screen */
+function geDur(ms){const s=Math.round(ms/1000);return s<60?`${s} ${plural(s,'секунда','секунды','секунд')}`:ghDur(Math.round(s/60))}
+/* o: {kick, title, stamp?, ms, next:{t, sub?, go}, home, link?:{t, go}} */
+function gramEnd(o){let el=$('#gEnd');if(el)el.remove();el=document.createElement('div');el.id='gEnd';el.setAttribute('role','dialog');el.setAttribute('aria-label',o.title);
+  const day=(S.dms||{})[today()]||0,showDay=Math.round(day/60000)>Math.round(o.ms/60000)&&day>=60000;
+  el.innerHTML=`<div class="gein"><p class="gek">${esc(o.kick)}</p><h2>${esc(o.title)}</h2>
+    <div class="gemid">${o.stamp?`<div class="gepg"><span class="gepl">Языковой паспорт</span>${geStamp(o.stamp)}</div>`:`<div class="gepn">${ghPl('#F4C350',190)}</div>`}</div>
+    <div class="gem"><p class="gek">Практика в этом уроке</p><p class="gen">${geDur(o.ms)}</p>${showDay?`<span class="ged">Сегодня — ${ghDur(Math.round(day/60000))}</span>`:''}</div>
+    <div class="geb">${o.next?`<button class="gego" id="geGo">${esc(o.next.t)}${o.next.sub?`<small>${esc(o.next.sub)}</small>`:''}</button>`:''}<button class="geh" id="geHome">Домой</button>${o.link?`<button class="gel" id="geUp">${esc(o.link.t)}</button>`:''}</div></div>`;
+  $('#app').appendChild(el);kbEl.blur();
+  const bye=f=>()=>{el.classList.add('out');setTimeout(()=>el.remove(),260);f()};
+  if(o.next)$('#geGo').onclick=bye(o.next.go);$('#geHome').onclick=bye(o.home);if(o.link)$('#geUp').onclick=bye(o.link.go);
+  const f=$('#geGo')||$('#geHome');try{f.focus({preventScroll:true})}catch(e){}
+  if(o.stamp)setTimeout(()=>{if(el.isConnected)SFX.stamp()},620)}
+/* minutes of this lesson only: the flight keeps the total, st.la is the total at the end of the lesson before */
+function geMs(F,close){const st=stInit(F),ms=Math.max(0,(st.act||0)-(st.la||0));if(close)st.la=st.act||0;return ms}
+function geLesson(F,li){const c=CRS[F.cid],ti=F.ti,T=c.tiers[ti],P=patAt(c,ti,li),pi=c.pats.indexOf(P),n=P.b-P.a,k=li-P.a+1,full=patDone(c,ti,pi)>=n;
+  return{kick:P.name,title:full&&(k===n||T.lessons[li].chk)?'Тема пройдена':`Урок ${k} из ${n} пройден`,stamp:{top:P.name,kind:full&&(k===n||T.lessons[li].chk)?'topic':'lesson',n:k,seed:pi}}}
+function geNext(c,ti,li,nl){if(nl===c.tiers[ti].lessons.length)return{t:'Итоговый полёт'};const a=patAt(c,ti,li),b=patAt(c,ti,nl);return a===b?{t:'Следующий урок'}:{t:'Следующая тема',sub:b.name}}
+/* between two lessons of one session */
+function gramBetween(F,li,nl,up){const c=CRS[F.cid];creditTime(F);pvMark(pvFresh(flightKeys(F)));const ms=geMs(F,true);G.card=null;G.choosing=true;G.wait=performance.now()+864e5;Engine.stop();hush();setHeard('');save();
+  gramEnd(Object.assign(geLesson(F,li),{ms,next:Object.assign(geNext(c,F.ti,li,nl),{go:()=>{G.choosing=false;G.lastAct=Date.now();if(S.mode==='quiet')try{kbEl.focus({preventScroll:true})}catch(e){}Engine.start();G.wait=performance.now()+700}}),home:()=>{G.choosing=false;goHome()},
+    link:up?{t:'Слишком легко? Перейти на '+c.tiers[up.ti].lv,go:()=>{G.choosing=false;S.ti[F.cid]=up.ti;S.lv=[1,2,3][up.ti];S.flight=null;save();startFlight('lesson',{cid:c.id,ti:up.ti,li:Math.max(0,nextLesson(c,up.ti))})}}:null}))}
+/* the session is over: stopped in the middle of a lesson, or nothing follows */
+function gramSummary(F,stopped){const c=CRS[F.cid],ti=F.ti,T=c.tiers[ti],st=stInit(F);creditTime(F);pvMark(pvFresh(flightKeys(F)));
+  const go=(k,x)=>()=>startFlight(k,Object.assign({cid:c.id,ti},x||{})),home=()=>renderHome();
+  if(stopped&&F.i<F.cards.length){const ms=geMs(F);if(ms<5000){renderHome();return}renderHome();
+    const P=F.kind==='lesson'?patAt(c,ti,F.li):null;
+    gramEnd({kick:P?P.name:'Уровень '+T.lv,title:P?`Урок ${F.li-P.a+1} из ${P.b-P.a} на паузе`:F.kind==='final'?'Итоговый полёт на паузе':'Тренировка на паузе',ms,next:{t:'Продолжить',go:go('continue')},home});return}
+  const ms=geMs(F,true),nl=nextLesson(c,ti),L=T.lessons.length;renderHome();
+  if(F.kind==='final'){const nt=c.tiers[ti+1];gramEnd({kick:'Итоговый полёт',title:`Уровень ${T.lv} пройден`,stamp:{top:'Say It to Fly',kind:'level',n:T.lv,seed:ti},ms,next:nt?{t:'Перейти на '+nt.lv,go:()=>{S.ti[c.id]=ti+1;save();startFlight('lesson',{cid:c.id,ti:ti+1,li:Math.max(0,nextLesson(c,ti+1))})}}:null,home});return}
+  if(F.kind==='lesson'&&patAt(c,ti,F.li)){const nx=nl>=0&&nl<=L?Object.assign(geNext(c,ti,F.li,nl),{go:nl===L?go('final'):go('lesson',{li:nl})}):null;gramEnd(Object.assign(geLesson(F,F.li),{ms,next:nx,home}));return}
+  gramEnd({kick:'Уровень '+T.lv,title:'Тренировка окончена',ms,next:nl>=0&&nl<L?{t:'Следующий урок',go:go('lesson',{li:nl})}:null,home})}
+
 /* ===== passport & stamps: a stamp for each lesson (course) or topic (word lists); the course ends with a visa ===== */
 function topicsOf(sid){const s=SITS[sid];if(!s)return[];if(s.topics)return s.topics;
   if(!s._tp){const n=s.parts?s.parts.length:Math.ceil((s.n||0)/25),o=[];for(let a=0;a<n;a+=4){const b=Math.min(n,a+4);o.push({n:`Слова ${a*25+1}–${Math.min(s.n||b*25,b*25)}`,a,b})}if(s.parts)s._tp=o;return o}return s._tp}
@@ -3753,6 +3827,7 @@ function continueSession(F){const st=stInit(F);
     const sub=`${done} · ${said} ${plural(said,'фраза','фразы','фраз')}${gold?` · ${gold} сразу`:''}`;
     const li=F.li;
     const up=li===0&&said>0&&gold===(F.list||[]).length&&F.ti<c.tiers.length-1?{ti:F.ti+1,name:c.tiers[F.ti+1].name}:null;
+    if(gramEd()&&c.pats&&nl>=0&&nl<=L){if(nl<L)appendPart(F,buildLesson(c,F.ti,nl),'lesson',nl);else appendPart(F,buildFinal(c,F.ti),'final',L);gramBetween(F,li,nl,up);return true}
     if(nl>=0&&nl<L){appendPart(F,buildLesson(c,F.ti,nl),'lesson',nl);stampMoment(it,li,sub,c.pats?lessonLine(c,F.ti,nl,true):`Урок ${nl+1} · ${T.lessons[nl].title}`,{up});return true}
     if(nl===L){appendPart(F,buildFinal(c,F.ti),'final',L);stampMoment(it,li,sub,gramEd()?'Итоговый полёт → печать':'Итоговый полёт → виза');return true}
     return false}
@@ -4144,7 +4219,7 @@ function goalBlock(F){
   const sid=F.sid||curSid(),s=SITS[sid],stt=sitStat(sid),left=Math.max(0,stt.of-stt.n),fl=Math.ceil(left/6);
   const name=sid.startsWith('x_')?(GOALS.exam.exams.find(e=>'x_'+e.id===sid)||{}).name:'уровня '+sid.slice(2).toUpperCase();
   return`<div class="goal"><div class="gk">До цели</div><b>≈${fmt(fl)} ${plural(fl,'полёт','полёта','полётов')}</b><span>до готовности ${sid.startsWith('x_')?'к '+esc(name):'по словам '+esc(name)}: ещё ${fmt(left)} из ${fmt(stt.of)} слов</span><div class="bar2"><i style="width:${stt.of?Math.max(2,Math.round(100*stt.n/stt.of)):0}%"></i></div></div>`}
-function renderSummary(F,stopped,o){o=o||{};setScene('night');show('vLetter');const V=$('#vLetter');V.className='view fin';const st=stInit(F);
+function renderSummary(F,stopped,o){o=o||{};if(gramEd()&&F.cid&&CRS[F.cid].pats)return gramSummary(F,stopped);setScene('night');show('vLetter');const V=$('#vLetter');V.className='view fin';const st=stInit(F);
   const mc=st.maxCombo||0,alt=Math.round(st.alt||0),pc=S.bestCombo||0,pa=S.bestAlt||0;
   const recC=mc>pc&&mc>=3,recA=!recC&&alt>pa&&pa>0;if(mc>pc)S.bestCombo=mc;if(alt>pa)S.bestAlt=alt;save();
   creditTime(F);const streak=streakDays(),isW=!F.cid,n=st.said,act=st.act||0,dayMs=(S.dms&&S.dms[today()])||act;
