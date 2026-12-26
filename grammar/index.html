@@ -1827,7 +1827,8 @@ function tkey(c,ti){return c.id+'.'+c.tiers[ti].id}
 function cprog(c,ti){const k=tkey(c,ti);return S.cp[k]||(S.cp[k]={done:[],fin:false,m:0})}
 /* the next lesson: the first one not done — from the topic picked on the course map, if any, then from the start */
 function nextLesson(c,ti){const p=cprog(c,ti),L=c.tiers[ti].lessons.length,j=Math.min(L,Math.max(0,(S.gj||{})[tkey(c,ti)]||0));
-  for(let i=j;i<L;i++)if(!p.done.includes(i))return i;for(let i=0;i<j;i++)if(!p.done.includes(i))return i;return p.fin?-1:L}
+  const free=i=>{const Ls=c.tiers[ti].lessons,X=Ls[i];if(c.id!=='gr'||!X.chk)return false;for(let q=X.from[0];q<X.from[1];q++){if(!p.done.includes(q))return false;if(Ls[q].items.some(y=>S.w[y.id]&&S.w[y.id].owe))return false}p.done.push(i);return true};
+  for(let i=j;i<L;i++)if(!p.done.includes(i)&&!free(i))return i;for(let i=0;i<j;i++)if(!p.done.includes(i)&&!free(i))return i;return p.fin?-1:L}
 /* grammar: the topic a lesson belongs to, and where it sits in that topic */
 function patAt(c,ti,li){const L=c.tiers[ti].lessons[li];return L&&L.pat!=null&&c.pats?c.pats[L.pat]:null}
 /* the topics of one level (global indices into c.pats: the list runs across the levels, P.t is the level) */
@@ -1841,7 +1842,6 @@ function ladderOf(p){if(p.lad)return p.lad;prepP(p);
     const lad=p.full?[{en:p.full,ru:p.ru,mode:'repeat',full:true,long:true},{en:p.en,ru:'',mode:'repeat',full:true,short:true}]:[{en:p.en,ru:p.ru,mode:'repeat',full:true}];
     /* the middle step hides the construction itself: the rest of the sentence stays, the pattern is said from memory */
     const k=(p.key||'').replace(/[,.?!]+$/,''),i=k?p.en.indexOf(k):-1;
-    if(i>=0&&p.ti>0)lad.push({en:p.en,ru:p.ru,mode:'try',full:true,mix:{pre:p.en.slice(0,i),ru:k.split(/\s+/).map(w=>'_'.repeat(Math.max(2,Math.min(6,w.length)))).join(' '),post:p.en.slice(i+k.length)}});
     lad.push({en:p.en,ru:p.ru,mode:p.ti>0?'try':'repeat',full:true});
     p.lad=lad;return lad}
   const LF=p.full&&p.ti<2,base=LF?p.full:p.en;
@@ -2306,7 +2306,7 @@ function lessonLine(c,ti,li,plain){const T=c.tiers[ti],L=T.lessons[li],P=patAt(c
   return plain?`${P.name} · ${L.chk?'проверка темы':'урок '+k+' из '+n}`:`Тема ${tpi(c,ti).indexOf(L.pat)+1} из ${tpi(c,ti).length} · <b>${esc(P.name)}</b><br>${esc(low)}`}
 function homeCourse(c,left){
   const ti=tierFor(c),T=c.tiers[ti],p=cprog(c,ti),nl=nextLesson(c,ti),L=T.lessons.length;
-  const due=dueKeys(k=>PH.has(k)&&PH.get(k).c===c.id).length;
+  const due=c.id==='gr'?0:dueKeys(k=>PH.has(k)&&PH.get(k).c===c.id).length;
   let btn='Полетели',act,next;
   if(left&&left.cid===c.id&&left.ti===ti){btn='Продолжить';act=()=>startFlight('continue');
     next=left.kind==='lesson'?lessonLine(c,ti,left.li):left.kind==='final'?'Итоговый полёт':left.kind==='round'?'Ещё круг':'Повторение'}
@@ -2342,9 +2342,9 @@ function mapSections(lvRow,talk){const cur=curCourse();return ED.map.tracks.map(
    (a finished topic: its check again, as a refresher) */
 function gramMap(){const c=CRS.gr,ti=tierFor(c),T=c.tiers[ti],on=S.goal==='gram',nl=nextLesson(c,ti),curP=nl>=0&&nl<T.lessons.length?T.lessons[nl].pat:-1;
   const lv=`<div class="seg seg6">${c.tiers.map((t,i)=>`<button data-gt="${i}" class="${on&&i===ti?'on':''}">${esc(t.lv)}<small>${S.goal==='gram'&&i===ti?'сейчас':'открыт'}</small></button>`).join('')}${(c.soon||[]).map(x=>`<button class="gsoon" data-gsoon="1" aria-disabled="true">${esc(x)}<small>скоро</small></button>`).join('')}</div>`;
-  return`<div class="cs ${on?'cur':''}"><div class="csh"><b>Грамматика</b><small>Уровень</small></div>${lv}</div>`+
+  return`<div class="cs ${on?'cur':''}"><div class="csh">${gramEd()?'<b>Уровень</b>':'<b>Грамматика</b><small>Уровень</small>'}</div>${lv}</div>`+
     c.secs.filter(sec=>(sec.t||0)===ti).map(sec=>`<div class="cmap"><div class="cmap-h"><b>${esc(sec.name)}</b></div>`+sec.pats.map(pi=>{const P=c.pats[pi],n=P.b-P.a,d=patDone(c,ti,pi),cur=pi===curP,full=d>=n;
-      return`<button type="button" class="cmap-c gt${cur?' cur':''}${full?' done':''}" data-gp="${pi}"><span><b>${tpi(c,ti).indexOf(pi)+1}. ${esc(P.name)}</b><small>${full?'Пройдено · повторить':d?`${d} из ${n} ${plural(n,'урока','уроков','уроков')}`:`${n} ${plural(n,'урок','урока','уроков')}`}</small></span>${cur?'<i>сейчас</i>':full?'<i class="ok">✓</i>':''}</button>`}).join('')+`</div>`).join('')}
+      return`<button type="button" class="cmap-c gt${cur?' cur':''}${full?' done':''}" data-gp="${pi}"><span><b>${tpi(c,ti).indexOf(pi)+1}. ${esc(P.name)}</b><small>${full?(gramEd()?'Пройдено':'Пройдено · повторить'):d?`${d} из ${n} ${plural(n,'урока','уроков','уроков')}`:`${n} ${plural(n,'урок','урока','уроков')}`}</small></span>${cur?'<i>сейчас</i>':full?'<i class="ok">✓</i>':''}</button>`}).join('')+`</div>`).join('')}
 function gramWire(el){const c=CRS.gr;if(!c||!c.pats)return;
   el.querySelectorAll('[data-gsoon]').forEach(b=>b.onclick=()=>toast('Этот уровень скоро появится'));
   el.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{const ti=tierFor(c),P=c.pats[+b.dataset.gp],full=patDone(c,ti,+b.dataset.gp)>=P.b-P.a;
@@ -2358,7 +2358,7 @@ function courseSheet(open){
   const lvls=`<div class="seg seg6">${LVN.map((l,i)=>`<button data-l="${i}" class="${S.goal==='all'&&S.lv===i?'on':''}">${l}</button>`).join('')}</div>`;
   /* only what this app carries: the airport course, grammar, exams, the level lists */
   const has=t=>ED.tracks.includes(t);
-  openSheet(sheetHead('Курс')+
+  openSheet(sheetHead(gramEd()?'Уровень и темы':'Курс')+
     (ED.map?mapSections(lvRow,talk):has('talk')?`<div class="cs ${talk?'cur':''}"><div class="csh"><b>✈ В аэропорту</b><small>Разговорный курс · уровень:</small></div>${lvRow}</div>`:'')+
     (!has('gram')?'':CRS.gr.pats?gramMap():(()=>{const g=CRS.gr,gt=tierFor(g),on=S.goal==='gram';return`<div class="cs ${on?'cur':''}"><div class="csh"><b>Грамматика</b><small>Пробная версия · уровень:</small></div><div class="seg seg3">${g.tiers.map((t,i)=>`<button data-gt="${i}" class="${on&&i===gt?'on':''}">${t.name}<small>${t.lv}</small></button>`).join('')}</div></div>`})())+
     (exams?`<div class="cs ${S.goal==='exam'?'cur':''}"><div class="csh"><b>${ED.id==='nmt'?'НМТ':'Слова к экзамену'}</b></div>${exams}</div>`:'')+
@@ -2728,7 +2728,7 @@ function obPhrase(){const easy=(S.lv??2)<=1&&OB_EASY[OB.goal],t=easy||OB_TRY[OB.
   const steps=easy?[{k:'rep',en:t.w,ru:t.wru,slow:1},{k:'rep',en:t.en,ru:t.ru},{k:'rec',en:t.w,ru:t.wru},{k:'rec',en:t.en,ru:t.ru}]
     :[{k:'rep',en:t.en,ru:t.ru},{k:'mix',m:t.mix[0]},{k:'mix',m:t.mix[1]},{k:'rec',en:t.en,ru:t.ru}];
   return{p,en:t.en,ru:t.ru,key:t.key,mix:t.mix,short:easy?null:t.short,steps,easy:!!easy}}
-const OB_LAB={rep:'ПОВТОРИ',mix:'ДОСКАЖИ',rec:'ВСПОМНИ'};
+const OB_LAB={rep:'ПОВТОРИ',mix:'ЗАКОНЧИ ФРАЗУ',rec:'ВСПОМНИ'};
 /* what the microphone listens for at this step: the whole phrase, or the word on its own */
 function obTarget(s){const P=OB.p,en=s.k==='mix'?P.en:s.en;if(en===P.en)return{vv:P.p.vv,req:P.p.req,say:en,strict:OB.goal==='gram',kt:OB.goal==='gram'?gramKey({key:P.key}):null};
   const q=prepP({en,v:[en.replace(/^(a|an|the|some|to) /i,'[$1] ')]});return{vv:q.vv,req:q.req,say:en}}
@@ -2990,7 +2990,7 @@ function gramHome(){const v=$('#vHome');let g=$('#gHome');if(!g){g=document.crea
   const arrow=d?`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${up?'<path d="M12 19V5M6 11l6-6 6 6"/>':'<path d="M12 5v14M6 13l6 6 6-6"/>'}</svg>`:'';
   const pill=!old?'':d?`<span class="ghpill ${up?'up':'dn'}">${arrow}${up?'+':'−'}${Math.abs(d)} мин к прошлой неделе</span>`:'<span class="ghpill">Как на прошлой неделе</span>';
   g.innerHTML=`<div class="ghcl"></div><div class="ghin">${ghScene()}
-    <button class="ghib l" id="ghList" aria-label="Курс и уровень">${ghIc('list')}</button>
+    <button class="ghib l" id="ghList" aria-label="Уровень и темы">${ghIc('list')}</button>
     <button class="ghib r2" id="ghPass" aria-label="Языковой паспорт">${ghIc('pass')}</button>
     <button class="ghib r" id="ghGear" aria-label="Настройки">${ghIc('gear')}</button>
     <div class="ghst"><p class="ghn${String(w).length>3?' long':''}">${fmt(w)}</p><p class="ghc">${plural(w,'минута','минуты','минут')} за неделю</p>${pill}</div>
@@ -3484,11 +3484,18 @@ const REPEAT=new Set(['w-echo','c-new']);
 const isW=t=>t.startsWith('w')||t.startsWith('c-');
 function dueKeys(filter,exclude){const t=today(),o=[];for(const k in S.w){const x=S.w[k];if(x.seen&&x.due<=t&&filter(k)&&!(exclude&&exclude.includes(k)))o.push(k)}
   o.sort((a,b)=>(S.w[a].due-S.w[b].due)||((S.w[a].s||0)-(S.w[b].s||0)));return o}
+/* grammar: the sentences still owed — missed or said with a hint, and not yet said right in a later lesson */
+function oweKeys(c,ti,exclude){const o=[];for(const k in S.w){const x=S.w[k];if(x.owe&&PH.has(k)){const p=PH.get(k);if(p.c===c.id&&p.ti===ti&&!(exclude&&exclude.includes(k)))o.push(k)}}
+  o.sort((a,b)=>(S.w[a].rv||0)-(S.w[b].rv||0));return o}
+function oweMark(k){if(PH.has(k)&&PH.get(k).c==='gr'){st(k).owe=1}}
 function newF(o){return Object.assign({day:today(),i:0,m:0,wings:3,fast:0,flow:false,combo:0,res:{},missed:[],re:{},ph:{},rt:{},sp:-1,list:[],flock0:flockKeys(),st:{said:0,fast:0,newp:0,lessons:[],t0:Date.now(),ms:0}},o)}
 /* a lesson: for every new phrase a ladder, then four recalls with growing gaps (~10 s, ~40 s, ~2 min, the fast round) */
 function buildLesson(c,ti,li){
   const L=c.tiers[ti].lessons[li];if(L.chk)return buildCheck(c,ti,li);
   const items=L.items.map(p=>p.id),N=items.length;
+  if(c.id==='gr'){const out=oweKeys(c,ti,items).slice(0,3).map(k=>({t:'rev',k}));
+    for(let n=0;n<N;n++){out.push({t:'new',k:items[n]});if(n>=1)out.push({t:'r1',k:items[n-1]})}
+    out.push({t:'r1',k:items[N-1]});return newF({kind:'lesson',cid:c.id,ti,li,cards:out,sp:-1,list:items})}
   const old=dueKeys(k=>PH.has(k)&&PH.get(k).c===c.id,items).slice(0,5);
   const out=[];let oi=0;
   for(;oi<Math.min(3,old.length);oi++)out.push({t:'rev',k:old[oi]});
@@ -3517,12 +3524,12 @@ function weakFirst(ks,n){const sc=k=>{const x=S.w[k];return x&&x.seen?(x.s||0)+(
   return shuffled(ks).sort((a,b)=>sc(a)-sc(b)).slice(0,n)}
 function buildCheck(c,ti,li){const L=c.tiers[ti].lessons[li],ks=[];
   for(let i=L.from[0];i<L.from[1];i++)c.tiers[ti].lessons[i].items.forEach(p=>ks.push(p.id));
-  const pick=shuffled(weakFirst(ks,12));return newF({kind:'lesson',cid:c.id,ti,li,cards:pick.map(k=>({t:'fin',k})),list:pick})}
+  const pick=c.id==='gr'?shuffled(ks.filter(k=>S.w[k]&&S.w[k].owe)).slice(0,12):shuffled(weakFirst(ks,12));return newF({kind:'lesson',cid:c.id,ti,li,cards:pick.map(k=>({t:'fin',k})),list:pick})}
 function buildFinal(c,ti){let all=[];c.tiers[ti].lessons.forEach(l=>l.items.forEach(p=>all.push(p.id)));
   /* a big level (grammar: thousands of sentences) is checked on a sample: a few from every topic */
   if(all.length>80&&c.pats){const tp=tpi(c,ti).map(i=>c.pats[i]),per=Math.max(1,Math.round(48/tp.length));all=tp.flatMap(P=>{const ks=[];for(let i=P.a;i<P.b;i++)c.tiers[ti].lessons[i].items.forEach(p=>ks.push(p.id));return weakFirst(ks,per)})}
   return newF({kind:'final',cid:c.id,ti,li:c.tiers[ti].lessons.length,cards:shuffled(all).map(k=>({t:'fin',k})),list:all})}
-function buildReview(c,ti){const R=dueKeys(k=>PH.has(k)&&PH.get(k).c===c.id).slice(0,18);if(!R.length)return null;
+function buildReview(c,ti){if(c.id==='gr')return null;const R=dueKeys(k=>PH.has(k)&&PH.get(k).c===c.id).slice(0,18);if(!R.length)return null;
   return newF({kind:'review',cid:c.id,ti,li:-1,cards:R.map(k=>({t:'rev',k})),list:R})}
 function buildRound(o){const ks=o.list.filter(k=>(o.ph[k]||0)<3);const pick=(ks.length?ks:o.list);
   return newF({kind:'round',cid:o.cid,ti:o.ti,li:o.li,cards:shuffled(pick).map(k=>({t:'sp',k})),list:o.list,ph:Object.assign({},o.ph)})}
@@ -3757,7 +3764,7 @@ function cardSpec(c){
   if(c.t.startsWith('c-')){const cp=collOf(BYK.get(c.k));
     if(c.t==='c-new')return{label:S.mode==='quiet'?'НАПИШИ':'ПОВТОРИ',hlTokens:ctxTokens(cp.pre,cp.key,cp.post),sub:cp.ru,note:varNote(cp),edge:'#F4C350'};
     if(c.t==='c-qc')return{label:'БЫСТРАЯ ПРОВЕРКА · СКАЖИ ПО-АНГЛИЙСКИ',main:cp.ru,sub:dotsOf(cp.en),big:true,edge:'#7FB7C6'};
-    if(c.t==='c-mix'){const w=BYK.get(c.k),r=ruHead(w.ru);return{label:'ДОСКАЖИ',hlTokens:ctxTokens(cp.pre,r,cp.post),sub:cp.ru,edge:'#F4C350'}}
+    if(c.t==='c-mix'){const w=BYK.get(c.k),r=ruHead(w.ru);return{label:'ЗАКОНЧИ ФРАЗУ',hlTokens:ctxTokens(cp.pre,r,cp.post),sub:cp.ru,edge:'#F4C350'}}
     return{label:c.t==='c-re'?'ЕЩЁ РАЗ · ВСПОМНИ':'ВСПОМНИ',main:cp.ru,sub:dotsOf(cp.en),big:true}}
   if(c.t.startsWith('w-')){const w=prep(BYK.get(c.k)),s=w.sent;
     if(c.t==='w-echo')return{label:S.mode==='quiet'?'НАПИШИ':'ПОВТОРИ',hlTokens:ctxTokens(s.pre,s.form,s.post),sub:w.en+' — '+w.ru,edge:'#E04A3A',labelCol:'#B03A2E'};
@@ -3766,7 +3773,7 @@ function cardSpec(c){
   if(p.line&&(c.t!=='r1'||isGram(p))){const goal=c.t==='r2'||c.t==='re'||isGram(p)?p.goal:'';return{label:c.t==='sp'?'БЫСТРЕЕ · ОТВЕТЬ':'ОТВЕТЬ',main:'«'+p.line+'»',sub:goal?'→ '+goal:'Ответь по-английски',edge:'#1F6F87',tint:'#F4FAFB'}}
   const lab=RLAB[c.t];
   /* grammar: the formula of the step stays under the Russian — it says which construction is wanted */
-  return{label:lab||'ВСПОМНИ',main:p.ru,big:true,note:isGram(p)&&p.pt!=null?p.note||'':''}
+  return{label:lab||'ВСПОМНИ',main:p.ru,big:true,note:''}
 }
 function cardTarget(c){
   if(c.t.startsWith('c-')){const w=BYK.get(c.k),cp=collOf(w);return Object.assign({},cp.t,{say:cp.en,full:cp.en,coll:true,w,p:{key:cp.key,req:cp.t.req}})}
@@ -3849,7 +3856,7 @@ function ladderSpec(g,model){const s=g.steps[g.si],n=g.steps.length,dt=stepDots(
     return{label:(s.mode==='read'?'ПРОЧИТАЙ':model?(q?'НАПИШИ':'ПОВТОРИ'):(q?'НАПИШИ':'ПРОЧИТАЙ'))+dt,para,edge:'#2C5597'}}
   const REP=(q?'НАПИШИ':'ПОВТОРИ')+dt,REC='ВСПОМНИ'+dt;
   if(g.c.t==='c-lad'){const cp=g.p.cp;if(s.clw){const m=s.en.match(/^(a|an|the|some|to) (.+)$/i);return model?{label:REP,main:s.en,sub:s.ru,note:varNote(cp),edge:'#F4C350',big:true}:{label:REC,main:s.ru,sub:m?m[1]+' '+dotsOf(m[2]):dotsOf(s.en),edge:'#F4C350',big:true}}
-    if(s.clc||model)return{label:REP,hlTokens:ctxTokens(cp.pre,cp.key,cp.post),sub:cp.ru,note:varNote(cp),edge:'#F4C350'};return{label:'ДОСКАЖИ'+dt,hlTokens:ctxTokens(cp.pre,g.p.rk,cp.post),sub:cp.ru,edge:'#F4C350'}}
+    if(s.clc||model)return{label:REP,hlTokens:ctxTokens(cp.pre,cp.key,cp.post),sub:cp.ru,note:varNote(cp),edge:'#F4C350'};return{label:'ЗАКОНЧИ ФРАЗУ'+dt,hlTokens:ctxTokens(cp.pre,g.p.rk,cp.post),sub:cp.ru,edge:'#F4C350'}}
   if(g.c.t==='wnew'){const w=g.p.w,sn=g.p.s;
     if(s.word&&!s.ctxRu)return{label:REP,main:sn.form,sub:w.ru,edge:'#E04A3A',labelCol:'#B03A2E',big:true};
     if(s.ctx||model)return{label:REP,hlTokens:ctxTokens(sn.pre,sn.form,sn.post),sub:w.en+' — '+w.ru,edge:'#E04A3A',labelCol:'#B03A2E'};
@@ -3858,7 +3865,7 @@ function ladderSpec(g,model){const s=g.steps[g.si],n=g.steps.length,dt=stepDots(
   if(s.short)return{label:(q?'НАПИШИ':'ПОВТОРИ')+' · МОЖНО КОРОЧЕ'+dt,hlTokens:shortTokens(s.en,g.p.full)||[{t:s.en,hl:false}],sub:'= '+g.p.full,edge:'#E04A3A'};
   if(model){const kt=keyTokens(s.en,s.long&&g.p.fkey?g.p.fkey:g.p.key);return kt?{label:REP,hlTokens:kt,sub:s.ru,note:s.full?g.p.note:'',edge:'#E04A3A',labelCol:'#B03A2E'}:{label:REP,main:s.en,sub:s.ru,note:s.full?g.p.note:'',edge:'#E04A3A',labelCol:'#B03A2E'}}
   if(s.mode==='letters'){const w=s.en.split(' ');return{label:REC,main:s.ru,sub:'Начало: '+w.slice(0,w.length>4?2:1).join(' ')+' …',edge:'#E04A3A',labelCol:'#B03A2E',big:true}}
-  if(s.mix)return{label:'ДОСКАЖИ'+dt,hlTokens:ctxTokens(s.mix.pre,s.mix.ru,s.mix.post),sub:s.ru||g.p.ru||'',note:g.p.note||'',edge:'#E04A3A'};
+  if(s.mix)return{label:'ЗАКОНЧИ ФРАЗУ'+dt,hlTokens:ctxTokens(s.mix.pre,s.mix.ru,s.mix.post),sub:s.ru||g.p.ru||'',note:g.p.note||'',edge:'#E04A3A'};
   return{label:REC,main:s.ru,sub:dotsOf(s.en),edge:'#E04A3A',labelCol:'#B03A2E',big:true}}
 function ladderStep(g,si){g.si=si;const s=g.steps[si];
   if(s.mode==='read'){g.tg={read:true,say:s.en,ws:ptoks(s.en)};g.nudges=0;g.nudged=false;g.hinted=false;g.busy=false;hideCoach();g.spr=makeCard(ladderSpec(g,false));
@@ -3883,7 +3890,7 @@ function readCov(cands,ws){let best=0,last=false;if(!ws.length)return{cv:1,last:
     ws.forEach((w,i)=>{if(h.some(x=>x===w||subc(w,x)<=.35)){hit++;if(i===ws.length-1)lh=true}});
     const cv=hit/ws.length;if(cv>best||(cv===best&&lh)){best=cv;last=lh}}
   return{cv:best,last}}
-function ladderReveal(g){g.spr=makeCard(ladderSpec(g,true));sayModel(g)}
+function ladderReveal(g){if(g.c&&g.phase==='try')oweMark(g.c.k);g.spr=makeCard(ladderSpec(g,true));sayModel(g)}
 function ladderTick(g,dt,y0,y1){
   g.t+=dt;g.alpha=Math.min(1,g.t*4);const n=g.steps.length;
   const ty=g.txt?y0:y0+(y1-y0)*.7*(g.si/Math.max(1,n-1));if(g.y<-100)g.y=ty;g.y+=(ty-g.y)*Math.min(1,dt*5);g.x=W/2;
@@ -3894,7 +3901,7 @@ function ladderTick(g,dt,y0,y1){
   if(g.phase==='read'){if(quiet>9000*paceK()&&!g.nudged){g.nudged=true;setHeard('Прочитай это предложение вслух — или нажми «Дальше»','near')}return}
   if(g.phase==='listen'&&quiet>8000&&!g.nudged){g.nudged=true;setHeard('Не слышу — повтори вслух. Нажми на карточку, чтобы послушать ещё раз','near')}
   else if(g.phase==='listen'&&quiet>16000)ladderAdvance(g,false,true);
-  else if(g.phase==='try'&&quiet>5000*paceK()&&!g.hinted){g.hinted=true;const w=g.tg.say.split(' ');setHeard('Подскажу начало: '+w.slice(0,w.length>4?2:1).join(' ')+' …','near')}
+  else if(g.phase==='try'&&quiet>5000*paceK()&&!g.hinted){g.hinted=true;if(g.c)oweMark(g.c.k);const w=g.tg.say.split(' ');setHeard('Подскажу начало: '+w.slice(0,w.length>4?2:1).join(' ')+' …','near')}
   else if(g.phase==='try'&&quiet>10000*paceK()){setHeard('Послушай и повтори');ladderReveal(g)}
 }
 function ladderAdvance(g,recalled,soft,narr){if(g.busy)return;g.busy=true;Engine.mark();tickAct();if(soft)g.soft=true;
@@ -3991,7 +3998,8 @@ function hit(r){
   if(fast)setTimeout(()=>floatText('⚡',SCN.planeX+56,SCN.planeY-46,{fs:28,w:800,col:'#F5B301',halo:'rgba(255,255,255,.9)',life:1,max:1,vy:-40}),300);
   F.combo=(F.combo||0)+1;SFX.note(Math.min(9,F.combo));SFX.whoosh();{const st=stInit(F);st.maxCombo=Math.max(st.maxCombo||0,F.combo)}
   if(g.c.t==='c-qc'){knownAns(g.c.k);const st=stInit(F);st.said++;st.qcOk=(st.qcOk||0)+1}
-  else if(!rep){const st=stInit(F);st.said++;if(fast)st.fast++;okAns(g.c.k,g.c.t==='w-probe'||g.c.t==='c-chk',fast);F.rt[g.c.k]=Math.max(F.rt[g.c.k]||0,rt);
+  if((g.c.t==='rev'||g.c.t==='fin')&&!['miss','dk','syn'].includes(pr0)){const x=S.w[g.c.k];if(x&&x.owe){delete x.owe}}
+  if(g.c.t==='c-qc'){}else if(!rep){const st=stInit(F);st.said++;if(fast)st.fast++;okAns(g.c.k,g.c.t==='w-probe'||g.c.t==='c-chk',fast);F.rt[g.c.k]=Math.max(F.rt[g.c.k]||0,rt);
     const prev=F.res[g.c.k];F.res[g.c.k]=prev==='miss'||prev==='dk'||prev==='syn'?prev:(['rev','w-rev','w-probe','c-rev','c-chk'].includes(g.c.t)?'rev':prev||'ok');
     const gold=fast&&['r3','sp','fin','rev','w-rev','w-test','w-re','w-probe','c-test','c-rev','c-re','c-fin','c-chk'].includes(g.c.t);setPh(g.c.k,gold?3:2)}
   else{F.res[g.c.k]=F.res[g.c.k]||'new';setPh(g.c.k,1)}
@@ -4021,7 +4029,7 @@ function miss(why){
   const g=G.card,F=G.F;if(!g||g.done)return;diagLog(g,why==='dk'?'не знаю':why==='time'?'время':'✗');g.done=true;F.combo=0;tickAct();
   const c=g.c;
   if(c.t==='c-qc'){qcMiss(c.k,F);setHeard('Добавили в изучение','');F.i++;S.flight=F;save();paintHud();reveal();return}
-  if(c.t==='w-probe'){shown(c.k);F.res[c.k]='new'}else{badAns(c.k);F.res[c.k]=why==='dk'?'dk':'miss'}
+  if(c.t==='w-probe'){shown(c.k);F.res[c.k]='new'}else{badAns(c.k);oweMark(c.k);F.res[c.k]=why==='dk'?'dk':'miss'}
   const lad=ladderOnMiss(c)&&!(F.lad=F.lad||{})[c.k];if(lad)F.lad[c.k]=1;
   reask(c.k,lad?'c-lad':c.t.startsWith('c-')?'c-re':c.t.startsWith('w-')?'w-re':'re');
   if(why!=='dk'){F.missed.push(c.k);SFX.crumple();SCN.shake=1;navigator.vibrate&&navigator.vibrate(40)}
