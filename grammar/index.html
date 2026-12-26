@@ -3109,7 +3109,7 @@ function gramEnd(o){let el=$('#gEnd');if(el)el.remove();el=document.createElemen
   const day=(S.dms||{})[today()]||0,showDay=Math.round(day/60000)>Math.round(o.ms/60000)&&day>=60000;
   el.innerHTML=`<div class="gein"><p class="gek">${esc(o.kick)}</p><h2>${esc(o.title)}</h2>
     <div class="gemid">${o.stamp?`<div class="gepg"><span class="gepl">Языковой паспорт</span>${geStamp(o.stamp)}</div>`:`<div class="gepn">${ghPl('#F4C350',190)}</div>`}</div>
-    <div class="gem"><p class="gek">Практика в этом уроке</p><p class="gen">${geDur(o.ms)}</p>${showDay?`<span class="ged">Сегодня — ${ghDur(Math.round(day/60000))}</span>`:''}</div>
+    <div class="gem"><p class="gek">${/^Урок|^Тема/.test(o.title)?'Практика в этом уроке':/полёт/.test(o.title+o.kick)?'Практика в итоговом полёте':'Практика за эту тренировку'}</p><p class="gen">${geDur(o.ms)}</p>${showDay?`<span class="ged">Сегодня — ${ghDur(Math.round(day/60000))}</span>`:''}</div>
     <div class="geb">${o.next?`<button class="gego" id="geGo">${esc(o.next.t)}${o.next.sub?`<small>${esc(o.next.sub)}</small>`:''}</button>`:''}<button class="geh" id="geHome">Домой</button>${o.link?`<button class="gel" id="geUp">${esc(o.link.t)}</button>`:''}</div></div>`;
   $('#app').appendChild(el);kbEl.blur();
   const bye=f=>()=>{el.classList.add('out');setTimeout(()=>el.remove(),260);f()};
