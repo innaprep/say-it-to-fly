@@ -4124,7 +4124,7 @@ function renderCert(F,first){
 function boot(){
   onResize();
   if(INAPP&&!S.inappOk)return viewInapp();
-  if(!S.onb)return onb(1);
+  if(!S.onb||/[?&]onb\b/.test(location.search))return onb(1);  // ?onb: show the first run again
   renderHome();
 }
 window.addEventListener('resize',onResize);if(window.visualViewport)visualViewport.addEventListener('resize',onResize);
