@@ -1839,10 +1839,17 @@ function curCourse(){return S.goal==='talk'||S.goal==='gram'?CRS_BY_SIT[S.sit]||
 /* ---------- ladder (Pimsleur back-chaining): pieces from the end of the phrase, each step contains the previous one ---------- */
 function ladderOf(p){if(p.lad)return p.lad;prepP(p);
   if(p.c==='gr'){ // grammar: hear the pattern in the whole phrase → finish the phrase from a Russian piece → the whole phrase from Russian
-    const lad=p.full?[{en:p.full,ru:p.ru,mode:'repeat',full:true,long:true},{en:p.en,ru:'',mode:'repeat',full:true,short:true}]:[{en:p.en,ru:p.ru,mode:'repeat',full:true}];
-    /* the middle step hides the construction itself: the rest of the sentence stays, the pattern is said from memory */
-    const k=(p.key||'').replace(/[,.?!]+$/,''),i=k?p.en.indexOf(k):-1;
-    lad.push({en:p.en,ru:p.ru,mode:p.ti>0?'try':'repeat',full:true});
+    /* back-chaining: the end of the sentence first, then longer and longer pieces, then the whole sentence */
+    const W=p.en.split(/\s+/).filter(Boolean),n=W.length,m=Math.min(n-1,3),cuts=[];
+    const GLUE=/^(a|an|the|my|your|his|her|its|our|their|to|of|in|on|at|for|with|from|very|so|too|not|this|that|these|those)$/i;
+    for(let j=1;j<=m;j++){let s0=Math.round(n-j*n/(m+1));s0=Math.max(1,Math.min(n-1,s0));
+      if(s0>1&&GLUE.test(W[s0-1].replace(/[^A-Za-z']/g,''))&&!cuts.includes(s0-1))s0--;
+      if(s0>1&&/^(I|you|he|she|it|we|they)$/i.test(W[s0])&&/^(am|is|are|was|were|do|does|did|have|has|had|will|would|can|could|should|must|may|might|shall)$/i.test(W[s0-1])&&!cuts.includes(s0-1))s0--;
+      while(cuts.includes(s0)&&s0>1)s0--;if(!cuts.includes(s0))cuts.push(s0)}
+    const lc=t=>/^I(\b|')/.test(t)?t:t.replace(/^./,ch=>ch.toLowerCase());
+    const lad=cuts.sort((x,y)=>y-x).map(s0=>({en:lc(W.slice(s0).join(' ')),ru:'',mode:'repeat'}));
+    lad.push(p.full?{en:p.en,ru:p.ru,mode:'repeat',full:true,short:true}:{en:p.en,ru:p.ru,mode:'repeat',full:true});
+    if(p.ti>0)lad.push({en:p.en,ru:p.ru,mode:'try',full:true});
     p.lad=lad;return lad}
   const LF=p.full&&p.ti<2,base=LF?p.full:p.en;
   const disp=base.split(/\s+/),tokW=[];disp.forEach((w,i)=>ptoks(w).forEach(()=>tokW.push(i)));
@@ -3863,7 +3870,7 @@ function ladderSpec(g,model){const s=g.steps[g.si],n=g.steps.length,dt=stepDots(
     return{label:REC,hlTokens:ctxTokens(sn.pre,sn.ru,sn.post),edge:'#E04A3A',labelCol:'#B03A2E'}}
   if(model&&!s.full&&g.p.en&&g.p.en.length>s.en.length){const i=g.p.en.toLowerCase().lastIndexOf(s.en.toLowerCase());if(i>0)return{label:(q?'НАПИШИ':'ПОВТОРИ')+' ВЫДЕЛЕННОЕ'+dt,hlTokens:ctxTokens(g.p.en.slice(0,i),g.p.en.slice(i),''),dimRest:true,sub:s.ru,edge:'#E04A3A'}}
   if(s.short)return{label:(q?'НАПИШИ':'ПОВТОРИ')+' · МОЖНО КОРОЧЕ'+dt,hlTokens:shortTokens(s.en,g.p.full)||[{t:s.en,hl:false}],sub:'= '+g.p.full,edge:'#E04A3A'};
-  if(model){const kt=keyTokens(s.en,s.long&&g.p.fkey?g.p.fkey:g.p.key);return kt?{label:REP,hlTokens:kt,sub:s.ru,note:s.full?g.p.note:'',edge:'#E04A3A',labelCol:'#B03A2E'}:{label:REP,main:s.en,sub:s.ru,note:s.full?g.p.note:'',edge:'#E04A3A',labelCol:'#B03A2E'}}
+  if(model){const kt=keyTokens(s.en,s.long&&g.p.fkey?g.p.fkey:g.p.key);return kt?{label:REP,hlTokens:kt,sub:s.ru,note:s.full&&!isGram(g.p)?g.p.note:'',edge:'#E04A3A',labelCol:'#B03A2E'}:{label:REP,main:s.en,sub:s.ru,note:s.full&&!isGram(g.p)?g.p.note:'',edge:'#E04A3A',labelCol:'#B03A2E'}}
   if(s.mode==='letters'){const w=s.en.split(' ');return{label:REC,main:s.ru,sub:'Начало: '+w.slice(0,w.length>4?2:1).join(' ')+' …',edge:'#E04A3A',labelCol:'#B03A2E',big:true}}
   if(s.mix)return{label:'ЗАКОНЧИ ФРАЗУ'+dt,hlTokens:ctxTokens(s.mix.pre,s.mix.ru,s.mix.post),sub:s.ru||g.p.ru||'',note:g.p.note||'',edge:'#E04A3A'};
   return{label:REC,main:s.ru,sub:dotsOf(s.en),edge:'#E04A3A',labelCol:'#B03A2E',big:true}}
@@ -4083,7 +4090,7 @@ function renderSummary(F,stopped,o){o=o||{};setScene('night');show('vLetter');co
   const items=Object.keys(F.res),tmrw=Object.keys(S.w).some(k=>{const x=S.w[k];return x.seen&&x.due===today()+1&&(F.cid?PH.has(k)&&PH.get(k).c===F.cid:BYK.has(k)&&inCourse(F.sid||curSid(),k))});
   /* the passport: the visas of this flight */
   const pvF=pvFresh(flightKeys(F)),pvK=[...new Set([...(st.pv||[]),...pvF])],pvS=pvSec(pvCurId());pvMark(pvF);
-  const strip=pvS?`<button class="fstrip pvstrip2" id="lCards" aria-label="Паспорт: ${pvStats(pvS)}. Открыть паспорт"><span class="in"><span class="pvrow">${pvK.slice(0,4).map(k=>pvStamp(k,pvCode(pvS))).join('')||'<span class="pvempty">—</span>'}</span><span class="tx">${pvK.length?`<b>+${pvK.length} ${plural(pvK.length,'виза','визы','виз')}</b>`:'<b>Паспорт</b>'}<small>${pvStats(pvS)}</small></span></span></button>`:'';
+  const strip=pvS?`<button class="fstrip pvstrip2" id="lCards" aria-label="Паспорт: ${pvStats(pvS)}. Открыть паспорт"><span class="in"><span class="pvrow">${pvK.slice(0,4).map(k=>pvStamp(k,pvCode(pvS))).join('')||'<span class="pvempty">—</span>'}</span><span class="tx">${pvK.length?`<b>+${pvK.length} ${visaW(pvK.length)}</b>`:'<b>Паспорт</b>'}<small>${pvStats(pvS)}</small></span></span></button>`:'';
   const rec=recC?`<div class="frec glass"><span class="st">${ICON.star}</span><span><span class="k2">${pc?'Новый рекорд серии':'Твой первый рекорд'}</span><br><span class="s2">${pc?'было ×'+pc:'серия без единой ошибки'}</span></span><b class="x">×${mc}</b></div>`:
     recA?`<div class="frec glass"><span class="st">${UPA}</span><span><span class="k2">Новый рекорд высоты</span><br><span class="s2">было ${fmt(pa)} м</span></span><b class="x">${fmt(alt)}</b></div>`:'';
   const more=`<div class="fmore" id="lMore" hidden><p class="fsub">Сегодня всего ${mmss(dayMs)}${(()=>{const tg=dayTarget(),m=dayMs/60000;return m>=tg?` · план на день выполнен`:` · до плана на день ${Math.max(1,Math.round(tg-m))} мин`})()}${streak>1?` · ${streak}-й день подряд`:''}${like?`<br>Это примерно как ${like}`:''}${st.qcOk||st.qcNew?`<br>Быстрая проверка: ${st.qcOk||0} ${plural(st.qcOk||0,'слово знакомо','слова знакомы','слов знакомы')}, ${st.qcNew||0} — в изучение`:''}</p>${F.pron&&F.pron.length?`<div class="fpron glass"><h3>Над произношением</h3><ul>${F.pron.map(p=>`<li>${esc(pronNote(p).tip)}<small>звучало как «${esc(p.h)}»</small></li>`).join('')}</ul></div>`:''}${rec}
